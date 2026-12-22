@@ -12,9 +12,9 @@ durar anos sem manutenção, e toda dependência é uma coisa que quebra sozinha
 com o tempo.
 
 - `index.html` — sobre mim, habilidades, experiência e formação
-- `projetos.html` — os trabalhos, com filtro por tipo e galeria
+- `projetos.html` — os trabalhos, com filtro por tipo, galeria e um endereço por projeto
 - `assets/css/style.css` — tema claro e escuro em custom properties
-- `assets/js/main.js` — tema, filtros, galeria e animação de entrada
+- `assets/js/main.js` — tema, filtros, galeria, imagem ampliada e animação de entrada
 
 Funciona de 320px a telas largas. Respeita `prefers-reduced-motion`.
 
@@ -27,5 +27,5 @@ respectivos donos.
 
 ## Contato
 
-[LinkedIn](https://www.linkedin.com/in/paulabeatrizpereiradarosa) ·
+[LinkedIn](https://www.linkedin.com/in/paula-beatriz-pereira-da-rosa) ·
 [Instagram](https://www.instagram.com/becreare)

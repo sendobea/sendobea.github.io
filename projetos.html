@@ -3,11 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projetos — Paula Beatriz Pereira da Rosa | BE.CREARE</title>
-<meta name="description" content="Projetos de Paula Beatriz: marcas, posts de redes sociais, site e peças de e-mail marketing para Tilinda, RD Station, DK e outros clientes.">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<title>Projetos — Paula Beatriz Pereira da Rosa</title>
+<meta name="description" content="Marcas, posts, sites e peças de e-mail marketing que Paula Beatriz fez para RD Station, Ateliê Tilinda, DK e outros clientes.">
+<link rel="canonical" href="https://sendobea.github.io/projetos.html">
+<meta name="theme-color" content="#8825CE">
+
+<!-- O cartao que aparece quando alguem cola o link no LinkedIn ou no WhatsApp.
+     A imagem precisa do endereco completo, com https, senao nao carrega. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="BE.CREARE">
+<meta property="og:url" content="https://sendobea.github.io/projetos.html">
+<meta property="og:title" content="Projetos — Paula Beatriz Pereira da Rosa">
+<meta property="og:description" content="Marcas, posts, sites e peças de e-mail marketing que Paula Beatriz fez para RD Station, Ateliê Tilinda, DK e outros clientes.">
+<meta property="og:image" content="https://sendobea.github.io/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Paula Beatriz, marketing, conteúdo e design. Portfólio BE.CREARE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <script>
+  // .js avisa o CSS que ha JavaScript: sem ele, nada fica escondido
+  // esperando uma animacao que nao vai acontecer.
+  document.documentElement.classList.add('js');
   try {
     var t = localStorage.getItem('tema');
     if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
@@ -17,9 +37,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<!-- O ?v= obriga o navegador a baixar o arquivo novo em vez de usar o que ele
+     guardou. Mudou o style.css ou o main.js? Troque o ?v= nas DUAS paginas. -->
+<link rel="stylesheet" href="assets/css/style.css?v=2026-12-22c">
 </head>
 <body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- ÍCONES SVG -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -30,18 +54,20 @@
   <symbol id="i-livro" viewBox="0 0 24 24"><path d="M3.5 4.5h5.2A3.3 3.3 0 0 1 12 7.8v11a2.6 2.6 0 0 0-2.6-2.3H3.5z"/><path d="M20.5 4.5h-5.2A3.3 3.3 0 0 0 12 7.8v11a2.6 2.6 0 0 1 2.6-2.3h5.9z"/></symbol>
   <symbol id="i-blog" viewBox="0 0 24 24"><path d="M4 4.5h16M4 9.5h16M4 14.5l8 5 8-5v6l-8 -2.5L4 20.5z"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.8 4.5l-3.6 15"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
 </svg>
 
 <header class="topo">
   <div class="container topo__inner">
     <a class="topo__logo" href="index.html" aria-label="BE.CREARE — início">
-      <img class="marca-escura" src="assets/img/marca/becreare-roxo.png" alt="BE.CREARE">
-      <img class="marca-clara" src="assets/img/marca/becreare-degrade.png" alt="BE.CREARE">
+      <img class="marca-escura" width="628" height="252" src="assets/img/marca/becreare-roxo.png" alt="BE.CREARE">
+      <img class="marca-clara" width="612" height="247" src="assets/img/marca/becreare-degrade.png" alt="BE.CREARE">
     </a>
 
     <nav class="menu" aria-label="Navegação principal">
       <a href="index.html">Sobre</a>
-      <a href="projetos.html" class="ativo">Projetos</a>
+      <a href="projetos.html" class="ativo" aria-current="page">Projetos</a>
       <button class="tema" id="themeToggle" type="button" aria-label="Alternar tema claro e escuro">
         <svg class="ico ico-sol"><use href="#i-sol"/></svg>
         <svg class="ico ico-lua"><use href="#i-lua"/></svg>
@@ -50,11 +76,11 @@
   </div>
 </header>
 
-<main>
+<main id="conteudo">
 
   <!-- ======================================================= TOPO ====== -->
-  <section class="hero container">
-    <div class="hero__texto reveal" style="max-width:720px">
+  <section class="hero hero--curto container">
+    <div class="hero__texto reveal">
       <h1>Trabalhos em <em>destaque.</em></h1>
       <p class="hero__lead">
         Separados por cliente, porque quase sempre o trabalho veio em conjunto:
@@ -63,14 +89,6 @@
       </p>
     </div>
   </section>
-
-  <div class="faixa" aria-hidden="true">
-    <span>Design</span><span aria-hidden="true">✦</span>
-    <span>Social media</span><span aria-hidden="true">✦</span>
-    <span>Textos</span><span aria-hidden="true">✦</span>
-    <span>Dados</span><span aria-hidden="true">✦</span>
-    <span>UX</span>
-  </div>
 
   <!-- =================================================== PROJETOS ===== -->
   <section class="secao container">
@@ -83,11 +101,11 @@
     </div>
 
     <div class="filtros reveal" id="filters" role="group" aria-label="Filtrar projetos por tipo">
-      <button class="filtro ativo" type="button" data-filter="todos">Todos</button>
-      <button class="filtro" type="button" data-filter="posts">Posts e campanhas</button>
-      <button class="filtro" type="button" data-filter="marcas">Marcas e identidade</button>
-      <button class="filtro" type="button" data-filter="email">E-mail e banners</button>
-      <button class="filtro" type="button" data-filter="landing">Landing pages e sites</button>
+      <button class="filtro ativo" type="button" aria-pressed="true" data-filter="todos">Todos</button>
+      <button class="filtro" type="button" aria-pressed="false" data-filter="posts">Posts e campanhas</button>
+      <button class="filtro" type="button" aria-pressed="false" data-filter="marcas">Marcas e identidade</button>
+      <button class="filtro" type="button" aria-pressed="false" data-filter="email">E-mail e banners</button>
+      <button class="filtro" type="button" aria-pressed="false" data-filter="landing">Landing pages e sites</button>
     </div>
 
     <!-- COMO ADICIONAR UM PROJETO
@@ -96,12 +114,17 @@
                          separados por espaço: data-cat="posts marcas")
            a capa      → a imagem com final -capa, que e a menor
            .projeto__pecas → as imagens que aparecem ao clicar no card.
+           id          → o endereco do projeto: projetos.html#tilinda abre
+                         a galeria direto, bom para mandar a um recrutador.
+           projeto--largo → opcional, o card ocupa duas colunas.
+           <h4 class="peca--grupo"> → titulo que separa grupos na galeria.
          As imagens vivem em assets/img/projetos/<cliente>/. Os originais
          ficam na pasta projetos/, que NAO vai para o site. -->
+    <p class="so-leitor" id="filtroAviso" aria-live="polite"></p>
     <div class="grade" id="projectsGrid">
 
-      <article class="projeto reveal" data-cat="posts marcas landing">
-        <button class="projeto__abrir" type="button" aria-expanded="false">
+      <article class="projeto projeto--largo reveal" id="tilinda" data-cat="posts marcas landing">
+        <button class="projeto__abrir" type="button" aria-haspopup="dialog">
           <span class="projeto__capa">
             <img width="1064" height="760" src="assets/img/projetos/tilinda/marca-capa.png" alt="" loading="lazy">
           </span>
@@ -113,34 +136,115 @@
           </span>
         </button>
         <div class="projeto__pecas" hidden>
+          <p class="peca--link"><a class="btn btn--roxo" href="https://atelietilinda.github.io/" target="_blank" rel="noopener">Visitar o site no ar <svg class="ico ico--sm" aria-hidden="true"><use href="#i-seta"/></svg></a></p>
           <figure>
-            <video src="assets/img/projetos/tilinda/site.mp4" controls preload="metadata"
+            <video src="assets/img/projetos/tilinda/site.mp4" controls preload="none"
+                   poster="assets/img/projetos/tilinda/site-quadro.jpg"
                    playsinline width="1080" height="1350"></video>
             <figcaption>O site do ateliê, gravado em tela</figcaption>
           </figure>
-          <figure><img width="1400" height="518" src="assets/img/projetos/tilinda/logo.png" alt="Logo do Ateliê Tilinda em rosa, com folhas e um coração" loading="lazy"><figcaption>Logo do Ateliê Tilinda em rosa, com folhas e um coração</figcaption></figure>
-          <div class="peca--espaco" aria-hidden="true"></div>
-          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-1.jpg" alt="Capa do carrossel: Como cuidar do seu figurino" loading="lazy"><figcaption>Capa do carrossel: Como cuidar do seu figurino</figcaption></figure>
-          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-2.jpg" alt="Dica 1 do carrossel: máquina de lavar? nem pensar" loading="lazy"><figcaption>Dica 1 do carrossel: máquina de lavar? nem pensar</figcaption></figure>
-          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-3.jpg" alt="Dica 2 do carrossel: seque sempre na sombra" loading="lazy"><figcaption>Dica 2 do carrossel: seque sempre na sombra</figcaption></figure>
-          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-4.jpg" alt="Dica 3 do carrossel: a lista dos proibidos" loading="lazy"><figcaption>Dica 3 do carrossel: a lista dos proibidos</figcaption></figure>
-          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-5.jpg" alt="Dica 4 do carrossel: peças com brilho são as mais sensíveis" loading="lazy"><figcaption>Dica 4 do carrossel: peças com brilho são as mais sensíveis</figcaption></figure>
-          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-6.jpg" alt="Último slide do carrossel: ficou com dúvida?" loading="lazy"><figcaption>Último slide do carrossel: ficou com dúvida?</figcaption></figure>
-          <div class="peca--espaco" aria-hidden="true"></div>
-          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/agenda-2026.jpg" alt="Post Agenda 2026, com vagas para o primeiro semestre" loading="lazy"><figcaption>Post Agenda 2026, com vagas para o primeiro semestre</figcaption></figure>
-          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/zap.jpg" alt="Post de atendimento pelo WhatsApp" loading="lazy"><figcaption>Post de atendimento pelo WhatsApp</figcaption></figure>
-          <figure><img width="1080" height="1080" src="assets/img/projetos/tilinda/novo-numero.jpg" alt="Post avisando o novo número de celular" loading="lazy"><figcaption>Post avisando o novo número de celular</figcaption></figure>
-          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/portfolio.jpg" alt="Post convidando a ver o portfólio do ateliê" loading="lazy"><figcaption>Post convidando a ver o portfólio do ateliê</figcaption></figure>
-          <figure><img width="1080" height="1080" src="assets/img/projetos/tilinda/pascoa.jpg" alt="Post de Feliz Páscoa" loading="lazy"><figcaption>Post de Feliz Páscoa</figcaption></figure>
-          <div class="peca--espaco" aria-hidden="true"></div>
-          <figure><img width="1280" height="720" src="assets/img/projetos/tilinda/uniformes-kids.jpg" alt="Banner Uniformes Espaço Kids" loading="lazy"><figcaption>Banner Uniformes Espaço Kids</figcaption></figure>
-          <figure><img width="946" height="1400" src="assets/img/projetos/tilinda/uniformes-verao.jpg" alt="Tabela de preços dos uniformes de verão" loading="lazy"><figcaption>Tabela de preços dos uniformes de verão</figcaption></figure>
-          <figure><img width="946" height="1400" src="assets/img/projetos/tilinda/uniformes-inverno.jpg" alt="Tabela de preços dos uniformes de inverno" loading="lazy"><figcaption>Tabela de preços dos uniformes de inverno</figcaption></figure>
+          <figure><img width="1400" height="518" src="assets/img/projetos/tilinda/logo.png"
+               srcset="assets/img/projetos/tilinda/logo-capa.png 760w, assets/img/projetos/tilinda/logo.png 1400w" sizes="(max-width: 720px) 86vw, 476px" alt="Logo do Ateliê Tilinda em rosa, com folhas e um coração" loading="lazy"><figcaption>Logo do Ateliê Tilinda em rosa, com folhas e um coração</figcaption></figure>
+          <h4 class="peca--grupo">Carrossel: como cuidar do figurino</h4>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-1.jpg"
+               srcset="assets/img/projetos/tilinda/cuidados-1-capa.jpg 608w, assets/img/projetos/tilinda/cuidados-1.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Capa do carrossel: Como cuidar do seu figurino" loading="lazy"><figcaption>Capa do carrossel: Como cuidar do seu figurino</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-2.jpg"
+               srcset="assets/img/projetos/tilinda/cuidados-2-capa.jpg 608w, assets/img/projetos/tilinda/cuidados-2.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Dica 1 do carrossel: máquina de lavar? nem pensar" loading="lazy"><figcaption>Dica 1 do carrossel: máquina de lavar? nem pensar</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-3.jpg"
+               srcset="assets/img/projetos/tilinda/cuidados-3-capa.jpg 608w, assets/img/projetos/tilinda/cuidados-3.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Dica 2 do carrossel: seque sempre na sombra" loading="lazy"><figcaption>Dica 2 do carrossel: seque sempre na sombra</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-4.jpg"
+               srcset="assets/img/projetos/tilinda/cuidados-4-capa.jpg 608w, assets/img/projetos/tilinda/cuidados-4.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Dica 3 do carrossel: a lista dos proibidos" loading="lazy"><figcaption>Dica 3 do carrossel: a lista dos proibidos</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-5.jpg"
+               srcset="assets/img/projetos/tilinda/cuidados-5-capa.jpg 608w, assets/img/projetos/tilinda/cuidados-5.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Dica 4 do carrossel: peças com brilho são as mais sensíveis" loading="lazy"><figcaption>Dica 4 do carrossel: peças com brilho são as mais sensíveis</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-6.jpg"
+               srcset="assets/img/projetos/tilinda/cuidados-6-capa.jpg 608w, assets/img/projetos/tilinda/cuidados-6.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Último slide do carrossel: ficou com dúvida?" loading="lazy"><figcaption>Último slide do carrossel: ficou com dúvida?</figcaption></figure>
+          <h4 class="peca--grupo">Posts de rede social</h4>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/agenda-2026.jpg"
+               srcset="assets/img/projetos/tilinda/agenda-2026-capa.jpg 608w, assets/img/projetos/tilinda/agenda-2026.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post Agenda 2026, com vagas para o primeiro semestre" loading="lazy"><figcaption>Post Agenda 2026, com vagas para o primeiro semestre</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/zap.jpg"
+               srcset="assets/img/projetos/tilinda/zap-capa.jpg 608w, assets/img/projetos/tilinda/zap.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post de atendimento pelo WhatsApp" loading="lazy"><figcaption>Post de atendimento pelo WhatsApp</figcaption></figure>
+          <figure><img width="1080" height="1080" src="assets/img/projetos/tilinda/novo-numero.jpg"
+               srcset="assets/img/projetos/tilinda/novo-numero-capa.jpg 760w, assets/img/projetos/tilinda/novo-numero.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post avisando o novo número de celular" loading="lazy"><figcaption>Post avisando o novo número de celular</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/portfolio.jpg"
+               srcset="assets/img/projetos/tilinda/portfolio-capa.jpg 608w, assets/img/projetos/tilinda/portfolio.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post convidando a ver o portfólio do ateliê" loading="lazy"><figcaption>Post convidando a ver o portfólio do ateliê</figcaption></figure>
+          <figure><img width="1080" height="1080" src="assets/img/projetos/tilinda/pascoa.jpg"
+               srcset="assets/img/projetos/tilinda/pascoa-capa.jpg 760w, assets/img/projetos/tilinda/pascoa.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post de Feliz Páscoa" loading="lazy"><figcaption>Post de Feliz Páscoa</figcaption></figure>
+          <h4 class="peca--grupo">Uniformes</h4>
+          <figure><img width="1280" height="720" src="assets/img/projetos/tilinda/uniformes-kids.jpg"
+               srcset="assets/img/projetos/tilinda/uniformes-kids-capa.jpg 760w, assets/img/projetos/tilinda/uniformes-kids.jpg 1280w" sizes="(max-width: 720px) 86vw, 476px" alt="Banner Uniformes Espaço Kids" loading="lazy"><figcaption>Banner Uniformes Espaço Kids</figcaption></figure>
+          <figure><img width="946" height="1400" src="assets/img/projetos/tilinda/uniformes-verao.jpg"
+               srcset="assets/img/projetos/tilinda/uniformes-verao-capa.jpg 513w, assets/img/projetos/tilinda/uniformes-verao.jpg 946w" sizes="(max-width: 720px) 86vw, 476px" alt="Tabela de preços dos uniformes de verão" loading="lazy"><figcaption>Tabela de preços dos uniformes de verão</figcaption></figure>
+          <figure><img width="946" height="1400" src="assets/img/projetos/tilinda/uniformes-inverno.jpg"
+               srcset="assets/img/projetos/tilinda/uniformes-inverno-capa.jpg 513w, assets/img/projetos/tilinda/uniformes-inverno.jpg 946w" sizes="(max-width: 720px) 86vw, 476px" alt="Tabela de preços dos uniformes de inverno" loading="lazy"><figcaption>Tabela de preços dos uniformes de inverno</figcaption></figure>
         </div>
       </article>
 
-      <article class="projeto reveal" data-cat="marcas">
-        <button class="projeto__abrir" type="button" aria-expanded="false">
+      <article class="projeto reveal" id="rd-station" data-cat="email landing">
+        <button class="projeto__abrir" type="button" aria-haspopup="dialog">
+          <span class="projeto__capa projeto__capa--texto">
+            <span>RD Station</span>
+          </span>
+          <span class="projeto__corpo">
+            <span class="projeto__tag">E-mail · Banners · Página</span>
+            <span class="projeto__h">RD Station</span>
+            <span class="projeto__d">Peças de e-mail marketing e banners para a News de Capacitação e para os cursos da Universidade RD Station, e a montagem da home do Partner Hub Educação no Experience Cloud, da Salesforce.</span>
+            <span class="projeto__pe">7 peças · ver todas</span>
+          </span>
+        </button>
+        <div class="projeto__pecas" hidden>
+          <h4 class="peca--grupo">Partner Hub Educação</h4>
+          <figure class="peca--larga">
+            <video src="assets/img/projetos/rd-station/no-ar.mp4" controls preload="none"
+                   playsinline width="1280" height="582"
+                   poster="assets/img/projetos/rd-station/no-ar.jpg"></video>
+            <figcaption>A home do Partner Hub Educação, montada por mim no Experience Cloud
+              (Salesforce) — uma ferramenta de blocos fechados, que decide quase tudo por
+              você. Gravação de tela.</figcaption>
+          </figure>
+          <h4 class="peca--grupo">News de Capacitação e cursos</h4>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/rd-station/agencias.jpg"
+               srcset="assets/img/projetos/rd-station/agencias-capa.jpg 608w, assets/img/projetos/rd-station/agencias.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Peça do curso Vendas, Processos e Escala para Agências" loading="lazy"><figcaption>Peça do curso Vendas, Processos e Escala para Agências</figcaption></figure>
+          <figure><img width="1250" height="600" src="assets/img/projetos/rd-station/news-1-minuto.jpg"
+               srcset="assets/img/projetos/rd-station/news-1-minuto-capa.jpg 760w, assets/img/projetos/rd-station/news-1-minuto.jpg 1250w" sizes="(max-width: 720px) 86vw, 476px" alt="Banner News em 1 minuto, com link para o YouTube" loading="lazy"><figcaption>Banner News em 1 minuto, com link para o YouTube</figcaption></figure>
+          <figure><img width="1366" height="400" src="assets/img/projetos/rd-station/elevate.jpg"
+               srcset="assets/img/projetos/rd-station/elevate-capa.jpg 760w, assets/img/projetos/rd-station/elevate.jpg 1366w" sizes="(max-width: 720px) 86vw, 476px" alt="Banner da trilha Elevate: mapeamento de mercado e posicionamento" loading="lazy"><figcaption>Banner da trilha Elevate: mapeamento de mercado e posicionamento</figcaption></figure>
+          <h4 class="peca--grupo">Banners de e-mail</h4>
+          <figure class="peca--larga"><img width="1320" height="189" src="assets/img/projetos/rd-station/banner-1.jpg" alt="Banner de e-mail sobre aprendizado contínuo" loading="lazy"><figcaption>Banner de e-mail sobre aprendizado contínuo</figcaption></figure>
+          <figure class="peca--larga"><img width="1320" height="189" src="assets/img/projetos/rd-station/banner-2.jpg" alt="Banner de e-mail do curso para agências" loading="lazy"><figcaption>Banner de e-mail do curso para agências</figcaption></figure>
+          <figure class="peca--larga"><img width="1320" height="189" src="assets/img/projetos/rd-station/banner-3.jpg" alt="Banner de e-mail da parceria ESPM e RD Station" loading="lazy"><figcaption>Banner de e-mail da parceria ESPM e RD Station</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="projeto reveal" id="josiane" data-cat="marcas posts">
+        <button class="projeto__abrir" type="button" aria-haspopup="dialog">
+          <span class="projeto__capa">
+            <img width="760" height="570" src="assets/img/projetos/josiane/cartao-1-capa.jpg" alt="" loading="lazy">
+          </span>
+          <span class="projeto__corpo">
+            <span class="projeto__tag">Marca · Posts</span>
+            <span class="projeto__h">Josiane Vieira — Neuropsicopedagoga</span>
+            <span class="projeto__d">Identidade para uma neuropsicopedagoga: cartão de visita, placa de fachada e stories de conteúdo.</span>
+            <span class="projeto__pe">6 peças · ver todas</span>
+          </span>
+        </button>
+        <div class="projeto__pecas" hidden>
+          <figure><img width="1400" height="1050" src="assets/img/projetos/josiane/cartao-1.jpg"
+               srcset="assets/img/projetos/josiane/cartao-1-capa.jpg 760w, assets/img/projetos/josiane/cartao-1.jpg 1400w" sizes="(max-width: 720px) 86vw, 476px" alt="Cartão de visita, opção 1, com o símbolo do cérebro" loading="lazy"><figcaption>Cartão de visita, opção 1, com o símbolo do cérebro</figcaption></figure>
+          <figure><img width="1400" height="1050" src="assets/img/projetos/josiane/cartao-2.jpg"
+               srcset="assets/img/projetos/josiane/cartao-2-capa.jpg 760w, assets/img/projetos/josiane/cartao-2.jpg 1400w" sizes="(max-width: 720px) 86vw, 476px" alt="Cartão de visita, opção 2" loading="lazy"><figcaption>Cartão de visita, opção 2</figcaption></figure>
+          <figure><img width="1400" height="933" src="assets/img/projetos/josiane/placa-1.jpg"
+               srcset="assets/img/projetos/josiane/placa-1-capa.jpg 760w, assets/img/projetos/josiane/placa-1.jpg 1400w" sizes="(max-width: 720px) 86vw, 476px" alt="Placa de fachada aplicada na parede, opção 1" loading="lazy"><figcaption>Placa de fachada aplicada na parede, opção 1</figcaption></figure>
+          <figure><img width="1400" height="933" src="assets/img/projetos/josiane/placa-2.jpg"
+               srcset="assets/img/projetos/josiane/placa-2-capa.jpg 760w, assets/img/projetos/josiane/placa-2.jpg 1400w" sizes="(max-width: 720px) 86vw, 476px" alt="Placa de fachada aplicada na parede, opção 2" loading="lazy"><figcaption>Placa de fachada aplicada na parede, opção 2</figcaption></figure>
+          <figure><img width="787" height="1400" src="assets/img/projetos/josiane/stories-1.jpg"
+               srcset="assets/img/projetos/josiane/stories-1-capa.jpg 427w, assets/img/projetos/josiane/stories-1.jpg 787w" sizes="(max-width: 720px) 86vw, 476px" alt="Stories: 10 sinais de alerta no autismo" loading="lazy"><figcaption>Stories: 10 sinais de alerta no autismo</figcaption></figure>
+          <figure><img width="787" height="1400" src="assets/img/projetos/josiane/stories-2.jpg"
+               srcset="assets/img/projetos/josiane/stories-2-capa.jpg 427w, assets/img/projetos/josiane/stories-2.jpg 787w" sizes="(max-width: 720px) 86vw, 476px" alt="Stories explicando a diferença entre neuropsicopedagoga e psicopedagoga" loading="lazy"><figcaption>Stories explicando a diferença entre neuropsicopedagoga e psicopedagoga</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="projeto reveal" id="be-creare" data-cat="marcas">
+        <button class="projeto__abrir" type="button" aria-haspopup="dialog">
           <span class="projeto__capa">
             <img width="600" height="600" src="assets/img/projetos/becreare/simbolo-capa.jpg" alt="" loading="lazy">
           </span>
@@ -158,60 +262,8 @@
         </div>
       </article>
 
-      <article class="projeto reveal" data-cat="marcas posts">
-        <button class="projeto__abrir" type="button" aria-expanded="false">
-          <span class="projeto__capa">
-            <img width="760" height="570" src="assets/img/projetos/josiane/cartao-1-capa.jpg" alt="" loading="lazy">
-          </span>
-          <span class="projeto__corpo">
-            <span class="projeto__tag">Marca · Posts</span>
-            <span class="projeto__h">Josiane Vieira — Neuropsicopedagoga</span>
-            <span class="projeto__d">Identidade para uma neuropsicopedagoga: cartão de visita, placa de fachada e stories de conteúdo.</span>
-            <span class="projeto__pe">6 peças · ver todas</span>
-          </span>
-        </button>
-        <div class="projeto__pecas" hidden>
-          <figure><img width="1400" height="1050" src="assets/img/projetos/josiane/cartao-1.jpg" alt="Cartão de visita, opção 1, com o símbolo do cérebro" loading="lazy"><figcaption>Cartão de visita, opção 1, com o símbolo do cérebro</figcaption></figure>
-          <figure><img width="1400" height="1050" src="assets/img/projetos/josiane/cartao-2.jpg" alt="Cartão de visita, opção 2" loading="lazy"><figcaption>Cartão de visita, opção 2</figcaption></figure>
-          <figure><img width="1400" height="933" src="assets/img/projetos/josiane/placa-1.jpg" alt="Placa de fachada aplicada na parede, opção 1" loading="lazy"><figcaption>Placa de fachada aplicada na parede, opção 1</figcaption></figure>
-          <figure><img width="1400" height="933" src="assets/img/projetos/josiane/placa-2.jpg" alt="Placa de fachada aplicada na parede, opção 2" loading="lazy"><figcaption>Placa de fachada aplicada na parede, opção 2</figcaption></figure>
-          <figure><img width="787" height="1400" src="assets/img/projetos/josiane/stories-1.jpg" alt="Stories: 10 sinais de alerta no autismo" loading="lazy"><figcaption>Stories: 10 sinais de alerta no autismo</figcaption></figure>
-          <figure><img width="787" height="1400" src="assets/img/projetos/josiane/stories-2.jpg" alt="Stories explicando a diferença entre neuropsicopedagoga e psicopedagoga" loading="lazy"><figcaption>Stories explicando a diferença entre neuropsicopedagoga e psicopedagoga</figcaption></figure>
-        </div>
-      </article>
-
-      <article class="projeto reveal" data-cat="email landing">
-        <button class="projeto__abrir" type="button" aria-expanded="false">
-          <span class="projeto__capa projeto__capa--texto">
-            <span>RD Station</span>
-          </span>
-          <span class="projeto__corpo">
-            <span class="projeto__tag">E-mail · Banners · Página</span>
-            <span class="projeto__h">RD Station</span>
-            <span class="projeto__d">Peças de e-mail marketing e banners para a News de Capacitação e para os cursos da Universidade RD, e a montagem da home da Universidade no Experience Cloud, da Salesforce.</span>
-            <span class="projeto__pe">7 peças · ver todas</span>
-          </span>
-        </button>
-        <div class="projeto__pecas" hidden>
-          <figure class="peca--larga">
-            <video src="assets/img/projetos/rd-station/no-ar.mp4" controls preload="metadata"
-                   playsinline width="1280" height="582"
-                   poster="assets/img/projetos/rd-station/no-ar.jpg"></video>
-            <figcaption>A home da Universidade RD, montada por mim no Experience Cloud
-              (Salesforce) — uma ferramenta de blocos fechados, que decide quase tudo por
-              você. Gravação de tela.</figcaption>
-          </figure>
-          <figure><img width="1080" height="1350" src="assets/img/projetos/rd-station/agencias.jpg" alt="Peça do curso Vendas, Processos e Escala para Agências" loading="lazy"><figcaption>Peça do curso Vendas, Processos e Escala para Agências</figcaption></figure>
-          <figure><img width="1250" height="600" src="assets/img/projetos/rd-station/news-1-minuto.jpg" alt="Banner News em 1 minuto, com link para o YouTube" loading="lazy"><figcaption>Banner News em 1 minuto, com link para o YouTube</figcaption></figure>
-          <figure><img width="1366" height="400" src="assets/img/projetos/rd-station/elevate.jpg" alt="Banner da trilha Elevate: mapeamento de mercado e posicionamento" loading="lazy"><figcaption>Banner da trilha Elevate: mapeamento de mercado e posicionamento</figcaption></figure>
-          <figure><img width="1320" height="189" src="assets/img/projetos/rd-station/banner-1.jpg" alt="Banner de e-mail sobre aprendizado contínuo" loading="lazy"><figcaption>Banner de e-mail sobre aprendizado contínuo</figcaption></figure>
-          <figure><img width="1320" height="189" src="assets/img/projetos/rd-station/banner-2.jpg" alt="Banner de e-mail do curso para agências" loading="lazy"><figcaption>Banner de e-mail do curso para agências</figcaption></figure>
-          <figure><img width="1320" height="189" src="assets/img/projetos/rd-station/banner-3.jpg" alt="Banner de e-mail da parceria ESPM e RD Station" loading="lazy"><figcaption>Banner de e-mail da parceria ESPM e RD Station</figcaption></figure>
-        </div>
-      </article>
-
-      <article class="projeto reveal" data-cat="posts">
-        <button class="projeto__abrir" type="button" aria-expanded="false">
+      <article class="projeto reveal" id="dk" data-cat="posts">
+        <button class="projeto__abrir" type="button" aria-haspopup="dialog">
           <span class="projeto__capa projeto__capa--texto">
             <span>DK</span>
           </span>
@@ -223,17 +275,21 @@
           </span>
         </button>
         <div class="projeto__pecas" hidden>
-          <figure><img width="1400" height="1400" src="assets/img/projetos/dk/fofs.jpg" alt="Post dos marshmallows Choco Fofs, da Florestal" loading="lazy"><figcaption>Post dos marshmallows Choco Fofs, da Florestal</figcaption></figure>
-          <figure><img width="1400" height="1400" src="assets/img/projetos/dk/flopito.jpg" alt="Post do chiclete pirulito Flopito" loading="lazy"><figcaption>Post do chiclete pirulito Flopito</figcaption></figure>
+          <figure><img width="1400" height="1400" src="assets/img/projetos/dk/fofs.jpg"
+               srcset="assets/img/projetos/dk/fofs-capa.jpg 760w, assets/img/projetos/dk/fofs.jpg 1400w" sizes="(max-width: 720px) 86vw, 476px" alt="Post dos marshmallows Choco Fofs, da Florestal" loading="lazy"><figcaption>Post dos marshmallows Choco Fofs, da Florestal</figcaption></figure>
+          <figure><img width="1400" height="1400" src="assets/img/projetos/dk/flopito.jpg"
+               srcset="assets/img/projetos/dk/flopito-capa.jpg 760w, assets/img/projetos/dk/flopito.jpg 1400w" sizes="(max-width: 720px) 86vw, 476px" alt="Post do chiclete pirulito Flopito" loading="lazy"><figcaption>Post do chiclete pirulito Flopito</figcaption></figure>
           <figure><img width="600" height="600" src="assets/img/projetos/dk/tralala.png" alt="Post do sabonete infantil Trá Lá Lá Kids" loading="lazy"><figcaption>Post do sabonete infantil Trá Lá Lá Kids</figcaption></figure>
           <figure><img width="600" height="600" src="assets/img/projetos/dk/alimentacao.png" alt="Post do Dia Mundial da Alimentação" loading="lazy"><figcaption>Post do Dia Mundial da Alimentação</figcaption></figure>
-          <figure><img width="1080" height="1080" src="assets/img/projetos/dk/seda-moana.jpg" alt="Post da linha Seda Juntinhos Cachos Encantados, com a Moana" loading="lazy"><figcaption>Post da linha Seda Juntinhos Cachos Encantados</figcaption></figure>
-          <figure><img width="1080" height="1080" src="assets/img/projetos/dk/seda-frozen.jpg" alt="Post da linha Seda Juntinhos Brilho Encantado, com a Anna e a Elsa de Frozen" loading="lazy"><figcaption>Post da linha Seda Juntinhos Brilho Encantado</figcaption></figure>
+          <figure><img width="1080" height="1080" src="assets/img/projetos/dk/seda-moana.jpg"
+               srcset="assets/img/projetos/dk/seda-moana-capa.jpg 760w, assets/img/projetos/dk/seda-moana.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post da linha Seda Juntinhos Cachos Encantados, com a Moana" loading="lazy"><figcaption>Post da linha Seda Juntinhos Cachos Encantados</figcaption></figure>
+          <figure><img width="1080" height="1080" src="assets/img/projetos/dk/seda-frozen.jpg"
+               srcset="assets/img/projetos/dk/seda-frozen-capa.jpg 760w, assets/img/projetos/dk/seda-frozen.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post da linha Seda Juntinhos Brilho Encantado, com a Anna e a Elsa de Frozen" loading="lazy"><figcaption>Post da linha Seda Juntinhos Brilho Encantado</figcaption></figure>
         </div>
       </article>
 
-      <article class="projeto reveal" data-cat="marcas">
-        <button class="projeto__abrir" type="button" aria-expanded="false">
+      <article class="projeto projeto--largo reveal" id="csm" data-cat="marcas">
+        <button class="projeto__abrir" type="button" aria-haspopup="dialog">
           <span class="projeto__capa">
             <img width="760" height="507" src="assets/img/projetos/csm/fachada-capa.jpg" alt="" loading="lazy">
           </span>
@@ -246,13 +302,15 @@
         </button>
         <div class="projeto__pecas" hidden>
           <figure class="peca--larga"><img width="1400" height="933" src="assets/img/projetos/csm/fachada.jpg" alt="A marca CSM aplicada em relevo na fachada escura da construtora, sobre a porta de vidro" loading="lazy"><figcaption>A marca aplicada na fachada</figcaption></figure>
-          <figure><img width="1400" height="1400" src="assets/img/projetos/csm/logo-claro.png" alt="Logo CSM sobre fundo claro, com o desenho de uma casa" loading="lazy"><figcaption>Logo CSM sobre fundo claro, com o desenho de uma casa</figcaption></figure>
-          <figure><img width="1400" height="1177" src="assets/img/projetos/csm/logo-escuro.png" alt="Logo CSM sobre fundo escuro" loading="lazy"><figcaption>Logo CSM sobre fundo escuro</figcaption></figure>
+          <figure><img width="1400" height="1400" src="assets/img/projetos/csm/logo-claro.png"
+               srcset="assets/img/projetos/csm/logo-claro-capa.png 760w, assets/img/projetos/csm/logo-claro.png 1400w" sizes="(max-width: 720px) 86vw, 476px" alt="Logo CSM sobre fundo claro, com o desenho de uma casa" loading="lazy"><figcaption>Logo CSM sobre fundo claro, com o desenho de uma casa</figcaption></figure>
+          <figure><img width="1400" height="1177" src="assets/img/projetos/csm/logo-escuro.png"
+               srcset="assets/img/projetos/csm/logo-escuro-capa.png 760w, assets/img/projetos/csm/logo-escuro.png 1400w" sizes="(max-width: 720px) 86vw, 476px" alt="Logo CSM sobre fundo escuro" loading="lazy"><figcaption>Logo CSM sobre fundo escuro</figcaption></figure>
         </div>
       </article>
 
-      <article class="projeto reveal" data-cat="marcas">
-        <button class="projeto__abrir" type="button" aria-expanded="false">
+      <article class="projeto reveal" id="ar" data-cat="marcas">
+        <button class="projeto__abrir" type="button" aria-haspopup="dialog">
           <span class="projeto__capa">
             <img width="1064" height="760" src="assets/img/projetos/ar/logo-capa.png" alt="" loading="lazy">
           </span>
@@ -266,7 +324,8 @@
           </span>
         </button>
         <div class="projeto__pecas" hidden>
-          <figure><img width="1400" height="1434" src="assets/img/projetos/ar/logo.png" alt="Monograma AR em serifada branca sobre fundo escuro, com a linha Licitações e Serviços de Apoio embaixo" loading="lazy"><figcaption>A marca, com a linha de apoio embaixo do monograma</figcaption></figure>
+          <figure><img width="1400" height="1434" src="assets/img/projetos/ar/logo.png"
+               srcset="assets/img/projetos/ar/logo-capa.png 1064w, assets/img/projetos/ar/logo.png 1400w" sizes="(max-width: 720px) 86vw, 476px" alt="Monograma AR em serifada branca sobre fundo escuro, com a linha Licitações e Serviços de Apoio embaixo" loading="lazy"><figcaption>A marca, com a linha de apoio embaixo do monograma</figcaption></figure>
         </div>
       </article>
 
@@ -288,11 +347,11 @@
 
     <div class="grade">
 
-      <article class="projeto reveal" data-cat="landing">
+      <article class="projeto projeto--largo reveal" id="cacador-de-pedras" data-cat="landing">
         <a class="projeto__abrir" href="https://sendobea.github.io/cacador-de-pedras/"
            target="_blank" rel="noopener">
           <span class="projeto__capa">
-            <img width="608" height="384" src="assets/img/projetos/cacador-de-pedras/capa.jpg" alt="" loading="lazy">
+            <img width="900" height="1190" src="assets/img/projetos/cacador-de-pedras/capa.jpg?v=2" alt="" loading="lazy">
           </span>
           <span class="projeto__corpo">
             <span class="projeto__tag">Projeto pessoal · Site</span>
@@ -306,8 +365,8 @@
         </a>
       </article>
 
-      <article class="projeto reveal" data-cat="landing">
-        <button class="projeto__abrir" type="button" aria-expanded="false">
+      <article class="projeto reveal" id="lp-pos-evento" data-cat="landing">
+        <button class="projeto__abrir" type="button" aria-haspopup="dialog">
           <span class="projeto__capa">
             <img width="1064" height="761" src="assets/img/projetos/lp-prospeccao/capa.jpg" alt="" loading="lazy">
           </span>
@@ -328,8 +387,8 @@
         </div>
       </article>
 
-      <article class="projeto reveal" data-cat="posts">
-        <button class="projeto__abrir" type="button" aria-expanded="false">
+      <article class="projeto reveal" id="marcas-inventadas" data-cat="posts">
+        <button class="projeto__abrir" type="button" aria-haspopup="dialog">
           <span class="projeto__capa">
             <img width="760" height="760" src="assets/img/projetos/conecta-br/cartao-capa.jpg" alt="" loading="lazy">
           </span>
@@ -342,16 +401,22 @@
           </span>
         </button>
         <div class="projeto__pecas" hidden>
-          <figure><img width="1080" height="1080" src="assets/img/projetos/conecta-br/cartao.jpg" alt="Post: um cartão 100% brasileiro, com atendimento 24h" loading="lazy"><figcaption>Post: um cartão 100% brasileiro, com atendimento 24h</figcaption></figure>
-          <figure><img width="1080" height="1080" src="assets/img/projetos/conecta-br/autonomia.jpg" alt="Post: mais autonomia e praticidade para o seu dia a dia" loading="lazy"><figcaption>Post: mais autonomia e praticidade para o seu dia a dia</figcaption></figure>
-          <figure><img width="1080" height="1080" src="assets/img/projetos/conecta-br/burocracia.jpg" alt="Post: cansado de burocracia? migre sua conta" loading="lazy"><figcaption>Post: cansado de burocracia? migre sua conta</figcaption></figure>
-          <figure><img width="1080" height="1080" src="assets/img/projetos/uzifi/idade.jpg" alt="Post: para estar conectado não existe idade" loading="lazy"><figcaption>Post: para estar conectado não existe idade</figcaption></figure>
-          <figure><img width="1080" height="1080" src="assets/img/projetos/pet/banho.jpg" alt="Post: o banho do seu aumigo pode ser super divertido" loading="lazy"><figcaption>Post: o banho do seu aumigo pode ser super divertido</figcaption></figure>
-          <figure><img width="1080" height="1080" src="assets/img/projetos/pet/verao.jpg" alt="Post: o verão chegou, hidrate seu aumigo" loading="lazy"><figcaption>Post: o verão chegou, hidrate seu aumigo</figcaption></figure>
+          <figure><img width="1080" height="1080" src="assets/img/projetos/conecta-br/cartao.jpg"
+               srcset="assets/img/projetos/conecta-br/cartao-capa.jpg 760w, assets/img/projetos/conecta-br/cartao.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post: um cartão 100% brasileiro, com atendimento 24h" loading="lazy"><figcaption>Post: um cartão 100% brasileiro, com atendimento 24h</figcaption></figure>
+          <figure><img width="1080" height="1080" src="assets/img/projetos/conecta-br/autonomia.jpg"
+               srcset="assets/img/projetos/conecta-br/autonomia-capa.jpg 760w, assets/img/projetos/conecta-br/autonomia.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post: mais autonomia e praticidade para o seu dia a dia" loading="lazy"><figcaption>Post: mais autonomia e praticidade para o seu dia a dia</figcaption></figure>
+          <figure><img width="1080" height="1080" src="assets/img/projetos/conecta-br/burocracia.jpg"
+               srcset="assets/img/projetos/conecta-br/burocracia-capa.jpg 760w, assets/img/projetos/conecta-br/burocracia.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post: cansado de burocracia? migre sua conta" loading="lazy"><figcaption>Post: cansado de burocracia? migre sua conta</figcaption></figure>
+          <figure><img width="1080" height="1080" src="assets/img/projetos/uzifi/idade.jpg"
+               srcset="assets/img/projetos/uzifi/idade-capa.jpg 760w, assets/img/projetos/uzifi/idade.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post: para estar conectado não existe idade" loading="lazy"><figcaption>Post: para estar conectado não existe idade</figcaption></figure>
+          <figure><img width="1080" height="1080" src="assets/img/projetos/pet/banho.jpg"
+               srcset="assets/img/projetos/pet/banho-capa.jpg 760w, assets/img/projetos/pet/banho.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post: o banho do seu aumigo pode ser super divertido" loading="lazy"><figcaption>Post: o banho do seu aumigo pode ser super divertido</figcaption></figure>
+          <figure><img width="1080" height="1080" src="assets/img/projetos/pet/verao.jpg"
+               srcset="assets/img/projetos/pet/verao-capa.jpg 760w, assets/img/projetos/pet/verao.jpg 1080w" sizes="(max-width: 720px) 86vw, 476px" alt="Post: o verão chegou, hidrate seu aumigo" loading="lazy"><figcaption>Post: o verão chegou, hidrate seu aumigo</figcaption></figure>
         </div>
       </article>
 
-      <article class="projeto reveal" data-cat="posts">
+      <article class="projeto reveal" id="livros" data-cat="posts">
         <a class="projeto__abrir" href="https://www.instagram.com/somoslivrosdabia"
            target="_blank" rel="noopener">
           <span class="projeto__capa projeto__capa--icone">
@@ -367,8 +432,8 @@
         </a>
       </article>
 
-      <article class="projeto reveal" data-cat="marcas">
-        <button class="projeto__abrir" type="button" aria-expanded="false">
+      <article class="projeto reveal" id="dessa-terra" data-cat="marcas">
+        <button class="projeto__abrir" type="button" aria-haspopup="dialog">
           <span class="projeto__capa">
             <img width="760" height="507" src="assets/img/projetos/dessa-terra/camiseta-capa.jpg" alt="" loading="lazy">
           </span>
@@ -380,8 +445,10 @@
           </span>
         </button>
         <div class="projeto__pecas" hidden>
-          <figure><img width="1400" height="933" src="assets/img/projetos/dessa-terra/camiseta.jpg" alt="Camiseta branca com a frase Dessa terra o que eu levo é o que como" loading="lazy"><figcaption>Camiseta branca com a frase Dessa terra o que eu levo é o que como</figcaption></figure>
-          <figure><img width="1200" height="1080" src="assets/img/projetos/dessa-terra/letra.jpg" alt="A frase em tipografia laranja, sem a camiseta" loading="lazy"><figcaption>A frase em tipografia laranja, sem a camiseta</figcaption></figure>
+          <figure><img width="1400" height="933" src="assets/img/projetos/dessa-terra/camiseta.jpg"
+               srcset="assets/img/projetos/dessa-terra/camiseta-capa.jpg 760w, assets/img/projetos/dessa-terra/camiseta.jpg 1400w" sizes="(max-width: 720px) 86vw, 476px" alt="Camiseta branca com a frase Dessa terra o que eu levo é o que como" loading="lazy"><figcaption>Camiseta branca com a frase Dessa terra o que eu levo é o que como</figcaption></figure>
+          <figure><img width="1200" height="1080" src="assets/img/projetos/dessa-terra/letra.jpg"
+               srcset="assets/img/projetos/dessa-terra/letra-capa.jpg 760w, assets/img/projetos/dessa-terra/letra.jpg 1200w" sizes="(max-width: 720px) 86vw, 476px" alt="A frase em tipografia laranja, sem a camiseta" loading="lazy"><figcaption>A frase em tipografia laranja, sem a camiseta</figcaption></figure>
         </div>
       </article>
 
@@ -401,23 +468,26 @@
 
       <div class="contato__texto">
         <h2>Vamos criar algo juntos?</h2>
-        <p>Me manda uma mensagem.</p>
+        <p>Me manda uma mensagem. Pode ser vaga, freela ou só uma ideia.</p>
       </div>
 
       <div class="contato__lado">
         <a class="btn btn--amarelo" href="mailto:soupaulabeatriz@gmail.com">soupaulabeatriz@gmail.com</a>
-        <!-- REDES SOCIAIS — quando o blog estiver no ar, troque o <span class="contato__embreve">
-             por um <a href="endereço do blog" target="_blank" rel="noopener"> igual aos outros. -->
+        <!-- REDES SOCIAIS — o blog saiu daqui enquanto nao tem endereco. Quando tiver,
+             copie um dos links abaixo e use o icone #i-blog. -->
         <div class="contato__redes">
+          <button class="contato__copiar" type="button" data-copiar="soupaulabeatriz@gmail.com" hidden>
+            <svg class="ico ico--sm" aria-hidden="true"><use href="#i-copiar"/></svg> <span aria-live="polite">Copiar e-mail</span>
+          </button>
           <a href="https://www.linkedin.com/in/paula-beatriz-pereira-da-rosa" target="_blank" rel="noopener">
-            <svg class="ico ico--sm"><use href="#i-linkedin"/></svg> LinkedIn
+            <svg class="ico ico--sm" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
           </a>
           <a href="https://www.instagram.com/be.creare" target="_blank" rel="noopener">
-            <svg class="ico ico--sm"><use href="#i-instagram"/></svg> Instagram
+            <svg class="ico ico--sm" aria-hidden="true"><use href="#i-instagram"/></svg> Instagram
           </a>
-          <span class="contato__embreve">
-            <svg class="ico ico--sm"><use href="#i-blog"/></svg> Blog <small>em breve</small>
-          </span>
+          <a href="https://github.com/sendobea" target="_blank" rel="noopener">
+            <svg class="ico ico--sm" aria-hidden="true"><use href="#i-github"/></svg> GitHub
+          </a>
         </div>
       </div>
     </div>
@@ -439,11 +509,11 @@
 </main>
 
 <footer class="container rodape">
-  <img class="marca-escura" src="assets/img/marca/becreare-roxo.png" alt="BE.CREARE">
-  <img class="marca-clara" src="assets/img/marca/becreare-degrade.png" alt="BE.CREARE">
+  <img class="marca-escura" width="628" height="252" src="assets/img/marca/becreare-roxo.png" alt="BE.CREARE">
+  <img class="marca-clara" width="612" height="247" src="assets/img/marca/becreare-degrade.png" alt="BE.CREARE">
   <span>© <span class="ano">2026</span> BE.CREARE · Paula Beatriz Pereira da Rosa</span>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=2026-12-22c"></script>
 </body>
 </html>

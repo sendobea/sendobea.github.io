@@ -1,6 +1,6 @@
 /* BE.CREARE — Portfólio da Paula Beatriz
-   Três comportamentos: tema claro/escuro, entrada dos blocos ao rolar
-   e filtro de projetos. */
+   Tema claro/escuro, entrada dos blocos ao rolar, filtro de projetos,
+   galeria (com endereço próprio por projeto), imagem inteira e copiar e-mail. */
 
 (function () {
   'use strict';
@@ -47,6 +47,8 @@
         var el = entrada.target;
         el.style.transitionDelay = Math.min(contador * 80, 320) + 'ms';
         el.classList.add('is-visible');
+        // sem isto o atraso da entrada ficava valendo tambem para o hover
+        setTimeout(function () { el.style.transitionDelay = ''; }, 1000);
         contador++;
         observador.unobserve(el);
       });
@@ -63,40 +65,72 @@
     });
   }
 
-  /* ------------------------------------------- filtro de projetos --- */
+  /* ------------------------------------------- filtro de projetos ---
+     Vale para as duas grades: clientes e conceituais. O tipo escolhido vai
+     para o endereço (projetos.html?filtro=marcas), então dá para mandar um
+     link já filtrado. */
   var filtros = document.getElementById('filters');
-  var grade = document.getElementById('projectsGrid');
-  var aviso = document.getElementById('emptyNote');
+  var grades = Array.prototype.slice.call(document.querySelectorAll('.grade'));
+  var vazio = document.getElementById('emptyNote');
+  var avisoFiltro = document.getElementById('filtroAviso');
 
-  if (filtros && grade) {
+  function doTipo(card, tipo) {
+    // um card pode ter mais de uma categoria: data-cat="posts marcas"
+    return tipo === 'todos' || (card.dataset.cat || '').split(/\s+/).indexOf(tipo) !== -1;
+  }
+
+  function filtrar(botao) {
+    var tipo = botao.dataset.filter;
+    var total = 0;
+
+    filtros.querySelectorAll('.filtro').forEach(function (b) {
+      b.classList.toggle('ativo', b === botao);
+      b.setAttribute('aria-pressed', String(b === botao));
+    });
+
+    grades.forEach(function (grade) {
+      var naGrade = 0;
+      grade.classList.toggle('grade--filtrada', tipo !== 'todos');
+      grade.querySelectorAll('.projeto').forEach(function (card) {
+        card.hidden = !doTipo(card, tipo);
+        if (card.hidden) return;
+        naGrade++;
+        card.classList.add('is-visible');
+      });
+      total += naGrade;
+      // a seção de conceituais some inteira se não tiver nada daquele tipo
+      if (grade.id !== 'projectsGrid') grade.closest('.secao').hidden = naGrade === 0;
+    });
+
+    if (vazio) vazio.hidden = total > 0;
+    return total;
+  }
+
+  if (filtros) {
+    filtros.querySelectorAll('.filtro').forEach(function (b) {
+      var n = document.querySelectorAll('.grade .projeto').length;
+      if (b.dataset.filter !== 'todos') {
+        n = Array.prototype.filter.call(document.querySelectorAll('.grade .projeto'), function (c) {
+          return doTipo(c, b.dataset.filter);
+        }).length;
+      }
+      var conta = document.createElement('small');
+      conta.textContent = n;
+      b.appendChild(conta);
+    });
+
     filtros.addEventListener('click', function (e) {
       var botao = e.target.closest('.filtro');
       if (!botao) return;
-
+      var total = filtrar(botao);
+      if (avisoFiltro) avisoFiltro.textContent = total + (total === 1 ? ' projeto' : ' projetos');
       var tipo = botao.dataset.filter;
+      history.replaceState(history.state, '', location.pathname + (tipo === 'todos' ? '' : '?filtro=' + tipo));
+    });
 
-      filtros.querySelectorAll('.filtro').forEach(function (b) {
-        b.classList.toggle('ativo', b === botao);
-      });
-
-      var visiveis = 0;
-      grade.querySelectorAll('.projeto').forEach(function (card) {
-        // um card pode ter mais de uma categoria: data-cat="posts marcas"
-        var cats = (card.dataset.cat || '').split(/\s+/);
-        var mostrar = tipo === 'todos' || cats.indexOf(tipo) !== -1;
-        card.hidden = !mostrar;
-        if (mostrar) {
-          // reaparece com o mesmo deslize, em cascata
-          if (!paradinho) {
-            card.classList.remove('is-visible');
-            card.style.transitionDelay = Math.min(visiveis * 50, 250) + 'ms';
-            requestAnimationFrame(function () { card.classList.add('is-visible'); });
-          }
-          visiveis++;
-        }
-      });
-
-      if (aviso) aviso.hidden = visiveis > 0;
+    var pedido = new URLSearchParams(location.search).get('filtro');
+    filtros.querySelectorAll('.filtro').forEach(function (b) {
+      if (b.dataset.filter === pedido) filtrar(b);
     });
   }
 
@@ -104,7 +138,13 @@
      Clicar num card abre as peças daquele cliente. As imagens já estão no
      HTML, dentro de .projeto__pecas (escondido); aqui a gente só copia
      para dentro do <dialog>. Assim a galeria se edita no HTML, sem mexer
-     aqui no JavaScript. */
+     aqui no JavaScript.
+
+     Dois donos: os cards de projetos.html (.projeto) e as peças em destaque
+     da home (.mostra__item). A moldura é a mesma.
+
+     Card com id tem endereço: projetos.html#tilinda abre direto. E o botão
+     "voltar" do celular fecha a galeria em vez de sair da página. */
 
   var galeria = document.getElementById('galeria');
 
@@ -112,28 +152,72 @@
     var gTitulo = galeria.querySelector('.galeria__titulo h3');
     var gTexto  = galeria.querySelector('.galeria__titulo p');
     var gGrade  = galeria.querySelector('.galeria__grade');
+    var lupa    = criarLupa();
 
-    // Dois donos: os cards de projetos.html (.projeto) e as pecas em
-    // destaque da home (.mostra__item). A moldura e a mesma; so mudam os
-    // nomes das classes de onde vem o titulo, o texto e as figuras.
-    document.querySelectorAll('button.projeto__abrir, button.mostra__abrir')
-            .forEach(function (botao) {
-      botao.addEventListener('click', function () {
-        var card  = botao.closest('.projeto, .mostra__item');
-        if (!card) return;
-        var pecas = card.querySelector('.projeto__pecas, .mostra__pecas');
-        if (!pecas) return;
+    var gPe = document.createElement('div');
+    gPe.className = 'galeria__pe';
+    galeria.appendChild(gPe);
 
-        gTitulo.textContent = card.querySelector('.projeto__h, .mostra__h').textContent;
-        gTexto.textContent  = card.querySelector('.projeto__d, .mostra__d').textContent;
-        gGrade.replaceChildren();
-        Array.prototype.forEach.call(pecas.children, function (fig) {
-          gGrade.appendChild(fig.cloneNode(true));
+    var pecasDe = function (card) { return card.querySelector('.projeto__pecas, .mostra__pecas'); };
+
+    var montar = function (card) {
+      gTitulo.textContent = card.querySelector('.projeto__h, .mostra__h').textContent;
+      gTexto.textContent  = card.querySelector('.projeto__d, .mostra__d').textContent;
+      gGrade.replaceChildren();
+      Array.prototype.forEach.call(pecasDe(card).children, function (fig) {
+        gGrade.appendChild(fig.cloneNode(true));
+      });
+
+      // cada imagem vira um botão que abre a peça inteira
+      var imagens = Array.prototype.slice.call(gGrade.querySelectorAll('figure > img'));
+      imagens.forEach(function (img, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'peca__abrir';
+        b.setAttribute('aria-label', 'Ampliar: ' + img.alt);
+        img.replaceWith(b);
+        b.appendChild(img);
+        b.addEventListener('click', function () { lupa(imagens, i); });
+      });
+
+      // "próximo projeto", só na página de projetos e só entre os visíveis
+      gPe.replaceChildren();
+      if (card.id) {
+        var irmaos = Array.prototype.filter.call(document.querySelectorAll('.projeto[id]'), function (c) {
+          return !c.hidden && !c.closest('[hidden]') && pecasDe(c);
         });
+        var prox = irmaos[(irmaos.indexOf(card) + 1) % irmaos.length];
+        if (prox && prox !== card) {
+          var bp = document.createElement('button');
+          bp.type = 'button';
+          bp.className = 'btn btn--vazado';
+          bp.textContent = 'Próximo: ' + prox.querySelector('.projeto__h').textContent;
+          bp.addEventListener('click', function () {
+            history.replaceState(history.state, '', location.pathname + location.search + '#' + prox.id);
+            montar(prox);
+            galeria.querySelector('.galeria__fechar').focus();
+          });
+          gPe.appendChild(bp);
+        }
+      }
+      if (!galeria.open) galeria.showModal();
+      galeria.scrollTop = 0;
+    };
 
-        galeria.showModal();
+    document.querySelectorAll('button.projeto__abrir, button.mostra__abrir').forEach(function (botao) {
+      var card = botao.closest('.projeto, .mostra__item');
+      if (!card || !pecasDe(card)) return;
+      botao.addEventListener('click', function () {
+        history.pushState({ galeria: true }, '',
+          card.id ? location.pathname + location.search + '#' + card.id : location.href);
+        montar(card);
       });
     });
+
+    var doEndereco = function () {
+      var card = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      return card && card.matches('.projeto') && pecasDe(card) ? card : null;
+    };
 
     galeria.querySelector('.galeria__fechar')
            .addEventListener('click', function () { galeria.close(); });
@@ -143,13 +227,116 @@
       if (e.target === galeria) galeria.close();
     });
 
-    // Ao fechar, só para o vídeo. Esvaziar aqui dava problema: o evento
-    // 'close' chega depois do clique seguinte, entao apagava a galeria que
-    // acabara de abrir. Quem limpa e a abertura, logo acima.
+    // Ao fechar, só para o vídeo e arruma o endereço. Esvaziar aqui dava
+    // problema: o evento 'close' chega depois do clique seguinte, entao
+    // apagava a galeria que acabara de abrir. Quem limpa e a abertura.
     galeria.addEventListener('close', function () {
       gGrade.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      if (history.state && history.state.galeria) history.back();
+      else if (doEndereco()) history.replaceState(null, '', location.pathname + location.search);
     });
+
+    // voltar / avançar do navegador
+    window.addEventListener('popstate', function () {
+      var card = doEndereco();
+      if (card) montar(card);
+      else {
+        document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
+      }
+    });
+
+    // chegou por um link como projetos.html#rd-station
+    if (doEndereco()) montar(doEndereco());
   }
+
+  /* ------------------------------------------------ imagem inteira ---
+     Devolve uma função: lupa(imagens, qual). A moldura é criada aqui para
+     não ter que repetir o mesmo HTML nas duas páginas. */
+  function criarLupa() {
+    var d = document.createElement('dialog');
+    d.className = 'lupa';
+    d.setAttribute('aria-label', 'Peça ampliada');
+    d.innerHTML =
+      '<div class="lupa__palco"><img alt=""></div>' +
+      '<div class="lupa__pe" aria-live="polite"><p class="lupa__leg"></p><p class="lupa__conta"></p></div>' +
+      '<button class="lupa__btn lupa__btn--antes" type="button" aria-label="Peça anterior">&#8592;</button>' +
+      '<button class="lupa__btn lupa__btn--depois" type="button" aria-label="Próxima peça">&#8594;</button>' +
+      '<button class="lupa__btn lupa__btn--fechar" type="button" aria-label="Fechar a imagem">&times;</button>';
+    document.body.appendChild(d);
+
+    var palco = d.querySelector('.lupa__palco');
+    var foto = palco.querySelector('img');
+    var antes = d.querySelector('.lupa__btn--antes');
+    var depois = d.querySelector('.lupa__btn--depois');
+    var lista = [], atual = 0;
+
+    function mostrar(i) {
+      atual = (i + lista.length) % lista.length;
+      var img = lista[atual];
+      var fig = img.closest('figure');
+      var leg = fig && fig.querySelector('figcaption');
+      palco.classList.remove('is-grande');
+      palco.scrollTo(0, 0);
+      foto.src = img.getAttribute('src');
+      foto.alt = img.alt;
+      foto.width = img.getAttribute('width');
+      foto.height = img.getAttribute('height');
+      foto.style.width = foto.style.height = 'auto';
+      d.querySelector('.lupa__leg').textContent = leg ? leg.textContent : img.alt;
+      d.querySelector('.lupa__conta').textContent = lista.length > 1 ? (atual + 1) + ' de ' + lista.length : '';
+      antes.hidden = depois.hidden = lista.length < 2;
+    }
+
+    antes.addEventListener('click', function () { mostrar(atual - 1); });
+    depois.addEventListener('click', function () { mostrar(atual + 1); });
+    d.querySelector('.lupa__btn--fechar').addEventListener('click', function () { d.close(); });
+    foto.addEventListener('click', function () { palco.classList.toggle('is-grande'); });
+    palco.addEventListener('click', function (e) { if (e.target === palco) d.close(); });
+    d.addEventListener('keydown', function (e) {
+      if (lista.length < 2 || palco.classList.contains('is-grande')) return;
+      if (e.key === 'ArrowLeft') mostrar(atual - 1);
+      if (e.key === 'ArrowRight') mostrar(atual + 1);
+    });
+
+    // deslizar o dedo para o lado, menos quando a imagem está ampliada
+    var x0 = null, y0 = 0;
+    palco.addEventListener('touchstart', function (e) {
+      x0 = e.touches.length === 1 && !palco.classList.contains('is-grande') ? e.touches[0].clientX : null;
+      y0 = e.touches[0].clientY;
+    }, { passive: true });
+    palco.addEventListener('touchend', function (e) {
+      if (x0 === null || lista.length < 2) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      var dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) mostrar(atual + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+
+    return function (imagens, i) {
+      lista = imagens;
+      mostrar(i);
+      d.showModal();
+    };
+  }
+
+  /* ------------------------------------------------- copiar e-mail ---
+     Para quem não tem programa de e-mail no computador. O botão nasce
+     escondido e só aparece se o navegador souber copiar. */
+  document.querySelectorAll('[data-copiar]').forEach(function (b) {
+    if (!navigator.clipboard) return;
+    b.hidden = false;
+    var texto = b.querySelector('span');
+    var original = texto.textContent;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.dataset.copiar).then(function () {
+        texto.textContent = 'Copiado!';
+      }, function () {
+        texto.textContent = 'Não deu para copiar';
+      }).then(function () {
+        setTimeout(function () { texto.textContent = original; }, 2000);
+      });
+    });
+  });
 
   /* ------------------------------------------------- ano no rodapé --- */
   document.querySelectorAll('.ano').forEach(function (el) {
