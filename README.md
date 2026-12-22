@@ -28,4 +28,4 @@ respectivos donos.
 ## Contato
 
 [LinkedIn](https://www.linkedin.com/in/paula-beatriz-pereira-da-rosa) ·
-[Instagram](https://www.instagram.com/becreare)
+[Instagram](https://www.instagram.com/be.creare)
