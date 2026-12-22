@@ -40,12 +40,40 @@
     });
   }
 
+  /* ------------------------------------------------ nova tentativa ---
+     Internet de celular oscila. Se uma imagem falhar, o site tenta de novo
+     sozinho até 3 vezes, e outra vez quando a conexão voltar. */
+  var falhou = function (img) { return img.getAttribute('src') && img.complete && !img.naturalWidth; };
+
+  function tentarDeNovo(img) {
+    var vez = +(img.dataset.vez || 0) + 1;
+    var src = img.getAttribute('src');
+    if (!src || vez > 3) return;
+    img.dataset.vez = vez;
+    setTimeout(function () {
+      if (img.getAttribute('src') !== src) return;   // já trocaram a imagem
+      var limpo = src.replace(/[?&]vez=\d+$/, '');
+      img.src = limpo + (limpo.indexOf('?') < 0 ? '?' : '&') + 'vez=' + vez;
+    }, 700 * vez);
+  }
+
+  document.addEventListener('error', function (e) {
+    if (e.target.tagName === 'IMG') tentarDeNovo(e.target);
+  }, true);
+  document.querySelectorAll('img').forEach(function (img) { if (falhou(img)) tentarDeNovo(img); });
+  window.addEventListener('online', function () {
+    document.querySelectorAll('img').forEach(function (img) {
+      if (falhou(img)) { img.dataset.vez = 0; tentarDeNovo(img); }
+    });
+  });
+
   /* ---------------------------------------------- entrada dos blocos ---
      Tudo que tem a classe .reveal no HTML entra deslizando quando aparece
      na tela. A animação em si está no CSS (bloco "movimento"); aqui só
      marcamos o elemento com .is-visible na hora certa. */
 
   var paradinho = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var celular = window.matchMedia('(max-width: 720px)').matches;
   var blocos = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
 
   if (paradinho || !('IntersectionObserver' in window)) {
@@ -65,7 +93,10 @@
         contador++;
         observador.unobserve(el);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, celular
+      // no celular o dedo rola rápido: o bloco se prepara antes de entrar na tela
+      ? { threshold: 0, rootMargin: '0px 0px 35% 0px' }
+      : { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
     blocos.forEach(function (el) { observador.observe(el); });
 
@@ -215,6 +246,10 @@
       // cada imagem vira um botão que abre a peça inteira
       var imagens = Array.prototype.slice.call(gGrade.querySelectorAll('figure > img'));
       imagens.forEach(function (img, i) {
+        // abriu o projeto, então vai ver as peças: baixa já, sem esperar a rolagem
+        // (as duas primeiras na frente, que são as que ela vê ao abrir)
+        img.fetchPriority = i < 2 ? 'high' : 'low';
+        img.loading = 'eager';
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'peca__abrir';
@@ -302,6 +337,7 @@
     d.setAttribute('aria-label', 'Peça ampliada');
     d.innerHTML =
       '<div class="lupa__palco"><img alt=""></div>' +
+      '<p class="lupa__espera" role="status"></p>' +
       '<div class="lupa__pe" aria-live="polite"><p class="lupa__leg"></p><p class="lupa__conta"></p></div>' +
       '<button class="lupa__btn lupa__btn--antes" type="button" aria-label="Peça anterior">&#8592;</button>' +
       '<button class="lupa__btn lupa__btn--depois" type="button" aria-label="Próxima peça">&#8594;</button>' +
@@ -309,23 +345,65 @@
     document.body.appendChild(d);
 
     var palco = d.querySelector('.lupa__palco');
-    var foto = palco.querySelector('img');
     var antes = d.querySelector('.lupa__btn--antes');
     var depois = d.querySelector('.lupa__btn--depois');
+    var foto = palco.querySelector('img');
+    var espera = d.querySelector('.lupa__espera');
     var lista = [], atual = 0;
+    var pedido = 0;   // muda a cada troca: o que chegar atrasado é ignorado
 
+    // Mostra na hora a versão pequena, que a galeria já baixou, e troca pela
+    // grande quando ela chegar. Se nem a pequena chegou, aparece "Carregando…".
+    // Antes ficava na tela a peça anterior, com a legenda da nova.
     function mostrar(i) {
       atual = (i + lista.length) % lista.length;
       var img = lista[atual];
-      var fig = img.closest('figure');
-      var leg = fig && fig.querySelector('figcaption');
+      var leg = img.closest('figure').querySelector('figcaption');
+      var este = ++pedido;
+      var src = img.getAttribute('src').replace(/[?&]vez=\d+$/, '');
+      var larg = +img.getAttribute('width'), alt = +img.getAttribute('height');
+      var previa = img.complete && img.naturalWidth > 0;
+
       palco.classList.remove('is-grande');
       palco.scrollTo(0, 0);
-      foto.src = img.getAttribute('src');
       foto.alt = img.alt;
-      foto.width = img.getAttribute('width');
-      foto.height = img.getAttribute('height');
-      foto.style.width = foto.style.height = 'auto';
+      foto.width = larg;
+      foto.height = alt;
+      d.classList.toggle('is-esperando', !previa);
+      espera.textContent = previa ? '' : 'Carregando…';
+      if (previa) {
+        // a pequena ocupa o mesmo espaço que a grande vai ocupar
+        var est = getComputedStyle(palco);
+        var cabe = Math.min(1,
+          (palco.clientWidth - parseFloat(est.paddingLeft) - parseFloat(est.paddingRight)) / larg,
+          (palco.clientHeight - parseFloat(est.paddingTop) - parseFloat(est.paddingBottom)) / alt);
+        foto.style.width = larg * cabe + 'px';
+        foto.style.height = alt * cabe + 'px';
+        foto.src = img.currentSrc || src;
+      }
+
+      var baixar = function (vez) {
+        var grande = new Image();
+        grande.onload = function () {
+          if (este !== pedido) return;
+          foto.src = grande.src;
+          foto.style.width = foto.style.height = 'auto';
+          d.classList.remove('is-esperando');
+          espera.textContent = '';
+          // adianta as vizinhas, para as setas responderem na hora
+          [atual + 1, atual - 1].forEach(function (n) {
+            new Image().src = lista[(n + lista.length) % lista.length].getAttribute('src');
+          });
+        };
+        grande.onerror = function () {
+          if (este !== pedido) return;
+          if (vez < 3) setTimeout(function () { if (este === pedido) baixar(vez + 1); }, 700 * (vez + 1));
+          else if (!previa) espera.textContent = 'A imagem não carregou. Confira a internet e tente de novo.';
+        };
+        grande.src = vez ? src + (src.indexOf('?') < 0 ? '?' : '&') + 'vez=' + vez : src;
+      };
+      baixar(0);
+
       d.querySelector('.lupa__leg').textContent = leg ? leg.textContent : img.alt;
       d.querySelector('.lupa__conta').textContent = lista.length > 1 ? (atual + 1) + ' de ' + lista.length : '';
       antes.hidden = depois.hidden = lista.length < 2;
@@ -334,8 +412,10 @@
     antes.addEventListener('click', function () { mostrar(atual - 1); });
     depois.addEventListener('click', function () { mostrar(atual + 1); });
     d.querySelector('.lupa__btn--fechar').addEventListener('click', function () { d.close(); });
-    foto.addEventListener('click', function () { palco.classList.toggle('is-grande'); });
-    palco.addEventListener('click', function (e) { if (e.target === palco) d.close(); });
+    palco.addEventListener('click', function (e) {
+      if (e.target === foto) palco.classList.toggle('is-grande');
+      else d.close();
+    });
     d.addEventListener('keydown', function (e) {
       if (lista.length < 2 || palco.classList.contains('is-grande')) return;
       if (e.key === 'ArrowLeft') mostrar(atual - 1);
@@ -358,8 +438,8 @@
 
     return function (imagens, i) {
       lista = imagens;
+      d.showModal();   // abre antes: mostrar() mede o espaço disponível
       mostrar(i);
-      d.showModal();
     };
   }
 
