@@ -626,6 +626,15 @@ p { margin: 0 0 1em; }
 .galeria figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; color: var(--ink-mute); }
 .projeto__pecas { display: none; }
 
+/* botao de play em cima da capa do video (o main.js cria) */
+.tocar { position: relative; }
+.tocar__botao { all: unset; position: absolute; inset: 0; display: grid; place-items: center; cursor: pointer; border-radius: 18px; }
+.tocar__botao svg { width: clamp(64px, 17%, 96px); height: auto; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .4)); transition: transform .2s ease; }
+.tocar__botao rect { fill: #FF0033; }
+.tocar__botao path { fill: #fff; }
+.tocar__botao:hover svg { transform: scale(1.08); }
+.tocar__botao:focus-visible { outline: 3px solid var(--rosa-vivo); outline-offset: 4px; }
+
 /* cada peca da galeria e um botao que abre a imagem inteira (o main.js cria) */
 .peca__abrir { all: unset; display: block; width: 100%; cursor: zoom-in; border-radius: 22px; overflow: hidden; }
 .peca__abrir img { transition: transform .4s cubic-bezier(.22,.61,.36,1); }
@@ -857,6 +866,9 @@ p { margin: 0 0 1em; }
 .contato__copiar:focus-visible, .contato a:focus-visible { outline: 3px solid #F6E7A6; outline-offset: 4px; border-radius: 8px; }
 
 /* ----------------------------------------- RD Station, na home --- */
+/* faz parte do mesmo bloco dos destaques: fica logo abaixo deles */
+#destaques { padding-bottom: 0; }
+#recente { padding-top: clamp(24px, 3vw, 36px); }
 
 .caso {
   background: var(--card);
@@ -870,12 +882,11 @@ p { margin: 0 0 1em; }
 .caso__tela { display: block; color: var(--ink-mute); }
 .caso__barra { display: flex; gap: 7px; padding: 12px 16px; background: var(--tint-1); border-radius: 18px 18px 0 0; }
 .caso__barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); opacity: .55; }
-.caso__tela img { width: 100%; height: auto; border-radius: 0 0 18px 18px; box-shadow: var(--sombra); transition: box-shadow .25s ease; }
-.caso__tela:hover img { box-shadow: var(--sombra-forte); }
+.caso__tela video { display: block; width: 100%; height: auto; border-radius: 0 0 18px 18px; box-shadow: var(--sombra); }
 .caso__leg { display: block; margin-top: 14px; font-size: 15px; }
 .caso__onde { margin: 0 0 8px; font-weight: 600; color: var(--rosa-tinta); }
 .caso h2 { font-size: clamp(30px, 3.4vw, 42px); }
-.caso__frentes { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 14px; }
+.caso__frentes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .caso__frentes li { color: var(--ink-soft); line-height: 1.5; }
 .caso__frentes strong { display: block; color: var(--ink); }
 

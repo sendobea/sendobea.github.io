@@ -57,7 +57,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- O ?v= obriga o navegador a baixar o arquivo novo em vez de usar o que ele
      guardou. Mudou o style.css ou o main.js? Troque o ?v= nas DUAS paginas. -->
-<link rel="stylesheet" href="assets/css/style.css?v=2026-12-22c">
+<link rel="stylesheet" href="assets/css/style.css?v=2026-12-22e">
 </head>
 <body>
 
@@ -165,7 +165,6 @@
         <path d="M2 9 C17 1 32 1 47 9 C62 17 77 17 92 9 C107 1 122 1 137 9 C152 17 167 17 178 9"
               stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
       </svg>
-      <p>Quatro peças de clientes. O resto está na página de projetos.</p>
     </div>
 
     <div class="mostra">
@@ -242,10 +241,6 @@
         </div>
       </div>
     </div>
-
-    <p class="mostra__pe reveal">
-      <a class="btn btn--roxo" href="projetos.html">Ver todos os projetos</a>
-    </p>
   </section>
 
   <!-- ================================================ RD STATION ======
@@ -254,12 +249,15 @@
        num evento), o lugar dele e dentro do <li> correspondente. -->
   <section class="secao secao--curta container" id="recente">
     <div class="caso reveal">
-      <a class="caso__tela" href="projetos.html#rd-station">
+      <div class="caso__tela">
         <span class="caso__barra" aria-hidden="true"><i></i><i></i><i></i></span>
-        <img width="800" height="358" src="assets/img/projetos/rd-station/no-ar.jpg"
-             alt="A home do Partner Hub Educação, com o carrossel de cursos no topo" loading="lazy">
+        <!-- data-play: o main.js troca os controles pelo botao de play grande.
+             A capa (poster) e o quadro do segundo 0:03 da gravacao. -->
+        <video src="assets/img/projetos/rd-station/no-ar.mp4" data-play controls preload="none"
+               playsinline width="1280" height="582" aria-label="Gravação de tela da home do Partner Hub Educação"
+               poster="assets/img/projetos/rd-station/no-ar.jpg?v=2"></video>
         <span class="caso__leg">A home do Partner Hub Educação, montada por mim</span>
-      </a>
+      </div>
       <div class="caso__texto">
         <p class="caso__onde">TOTVS — Unidade RD Station</p>
         <h2>Meu trabalho mais recente</h2>
@@ -269,11 +267,12 @@
           <li><strong>Páginas</strong> Desenvolvimento e atualização das páginas de cursos da Universidade RD Station para parceiros, e edição da página de educação no Experience Cloud, da Salesforce, além da criação de landing pages de eventos e playbooks.</li>
           <li><strong>Dados</strong> Depois de cada evento, o cruzamento de inscritos e presentes, para ver o que deu certo e o que melhorar.</li>
         </ul>
-        <a class="btn btn--roxo" href="projetos.html#rd-station">
-          Ver as peças <svg class="ico ico--sm" aria-hidden="true"><use href="#i-seta"/></svg>
-        </a>
       </div>
     </div>
+
+    <p class="mostra__pe reveal">
+      <a class="btn btn--roxo" href="projetos.html">Ver todos os projetos</a>
+    </p>
   </section>
 
   <!-- ================================================= HABILIDADES ==== -->
@@ -587,6 +586,6 @@
   <span>© <span class="ano">2026</span> BE.CREARE · Paula Beatriz Pereira da Rosa</span>
 </footer>
 
-<script src="assets/js/main.js?v=2026-12-22c"></script>
+<script src="assets/js/main.js?v=2026-12-22e"></script>
 </body>
 </html>

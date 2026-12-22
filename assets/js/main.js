@@ -146,6 +146,35 @@
      Card com id tem endereço: projetos.html#tilinda abre direto. E o botão
      "voltar" do celular fecha a galeria em vez de sair da página. */
 
+  /* Vídeo com data-play: em vez dos controles, a capa aparece com um botão de
+     play grande. Clicou, o botão some e o vídeo toca ali mesmo, com os
+     controles. Sem JavaScript, ficam os controles normais do navegador. */
+  var porPlay = function (raiz) {
+    raiz.querySelectorAll('video[data-play]').forEach(function (video) {
+      var caixa = document.createElement('div');
+      caixa.className = 'tocar';
+      video.replaceWith(caixa);
+      caixa.appendChild(video);
+      video.controls = false;
+
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tocar__botao';
+      b.setAttribute('aria-label', 'Reproduzir: ' + (video.getAttribute('aria-label') || 'vídeo'));
+      b.innerHTML = '<svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="14"/><path d="M27 14v20l18-10z"/></svg>';
+      b.addEventListener('click', function () {
+        b.remove();
+        video.controls = true;
+        video.focus();
+        var tocando = video.play();
+        if (tocando) tocando.catch(function () {});
+      });
+      caixa.appendChild(b);
+    });
+  };
+
+  document.querySelectorAll('.caso').forEach(porPlay);
+
   var galeria = document.getElementById('galeria');
 
   if (galeria) {
@@ -167,6 +196,8 @@
       Array.prototype.forEach.call(pecasDe(card).children, function (fig) {
         gGrade.appendChild(fig.cloneNode(true));
       });
+
+      porPlay(gGrade);
 
       // cada imagem vira um botão que abre a peça inteira
       var imagens = Array.prototype.slice.call(gGrade.querySelectorAll('figure > img'));
