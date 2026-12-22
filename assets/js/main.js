@@ -5,6 +5,19 @@
 (function () {
   'use strict';
 
+  /* ------------------------------------------------ endereço limpo ---
+     No ar, o GitHub abre portfolio.html também como /portfolio. Aqui os links
+     e a barra de endereço perdem o ".html". No computador, abrindo o arquivo
+     com dois cliques, o ".html" é necessário e fica como está. */
+  if (/\.github\.io$/.test(location.hostname)) {
+    var semHtml = function (u) { return u.replace(/^(\/?)(portfolio|projetos)\.html(?=$|[?#])/, '$1$2'); };
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      a.setAttribute('href', semHtml(a.getAttribute('href')));
+    });
+    var limpo = semHtml(location.pathname);
+    if (limpo !== location.pathname) history.replaceState(history.state, '', limpo + location.search + location.hash);
+  }
+
   /* --------------------------------------------- tema claro / escuro --- */
   var botaoTema = document.getElementById('themeToggle');
 
