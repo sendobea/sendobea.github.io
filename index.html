@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paula Beatriz Pereira da Rosa — BE.CREARE</title>
+<meta name="description" content="Portfólio de Paula Beatriz Pereira da Rosa: marketing, conteúdo, comunicação e produto.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+<!-- Tema salvo é aplicado antes de pintar a tela, para não dar aquele
+     pisca-pisca de claro para escuro ao abrir. -->
+<script>
+  try {
+    var t = localStorage.getItem('tema');
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) {}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ÍCONES SVG — definidos uma vez aqui e usados com
+     <svg class="ico"><use href="#i-nome"/></svg>. Herdam a cor do texto. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a6.9 6.9 0 0 0 10.8 10.8z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5"/><path d="M7 10v7M7 7v.1M11.5 17v-4a2.5 2.5 0 0 1 5 0v4"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7v.1"/></symbol>
+  <symbol id="i-blog" viewBox="0 0 24 24"><path d="M4 4.5h16M4 9.5h16M4 14.5l8 5 8-5v6l-8 -2.5L4 20.5z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4.5 19.5h15"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="topo">
+  <div class="container topo__inner">
+    <a class="topo__logo" href="index.html" aria-label="BE.CREARE — início">
+      <img class="marca-escura" src="assets/img/marca/becreare-roxo.png" alt="BE.CREARE">
+      <img class="marca-clara" src="assets/img/marca/becreare-degrade.png" alt="BE.CREARE">
+    </a>
+
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="index.html" class="ativo">Sobre</a>
+      <a href="projetos.html">Projetos</a>
+      <button class="tema" id="themeToggle" type="button" aria-label="Alternar tema claro e escuro">
+        <svg class="ico ico-sol"><use href="#i-sol"/></svg>
+        <svg class="ico ico-lua"><use href="#i-lua"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======================================================= HERO ====== -->
+  <section class="hero container">
+    <div class="hero__grid">
+      <div class="hero__texto reveal">
+        <h1>Pegue seu <em>café</em> e venha me <em>conhecer</em></h1>
+        <div class="hero__lead">
+          <p>
+            Sabe a geração que lia um livro em 2 dias aos 12 anos, adorava fazer
+            edit para seu fã-clube e acabou indo para o mundo criativo? Então,
+            eu faço parte dela.
+          </p>
+          <p>
+            Meu nome é Paula Beatriz e aqui você pode conhecer um pouco mais
+            dos meus projetos.
+          </p>
+          <p class="hero__garantia">Garanto que você não vai se arrepender.</p>
+        </div>
+        <div class="hero__acoes">
+          <a class="btn btn--roxo" href="projetos.html">
+            Ver meus trabalhos <svg class="ico ico--sm"><use href="#i-seta"/></svg>
+          </a>
+          <a class="link-forte" href="#contato">Vamos conversar</a>
+        </div>
+      </div>
+
+      <div class="hero__arte reveal">
+        <svg class="enfeite enfeite--flor" viewBox="0 0 120 120" aria-hidden="true">
+          <g fill="#FFD6F2">
+            <circle cx="60" cy="28" r="20"/><circle cx="60" cy="92" r="20"/>
+            <circle cx="28" cy="60" r="20"/><circle cx="92" cy="60" r="20"/>
+          </g>
+          <circle cx="60" cy="60" r="16" fill="#CFB63A"/>
+        </svg>
+        <svg class="enfeite enfeite--br1" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 2l3.6 12.8L36 20l-12.4 5.2L20 38l-3.6-12.8L4 20l12.4-5.2z" fill="#EB50C6"/>
+        </svg>
+        <svg class="enfeite enfeite--br2" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 2l3.6 12.8L36 20l-12.4 5.2L20 38l-3.6-12.8L4 20l12.4-5.2z" fill="#8825CE"/>
+        </svg>
+        <div class="blob">
+          <img src="assets/img/marca/lampada.png" alt="Lâmpada acesa, símbolo da marca BE.CREARE">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- faixa girada, só enfeite -->
+  <div class="faixa" aria-hidden="true">
+    <span>Design</span><span aria-hidden="true">✦</span>
+    <span>Social media</span><span aria-hidden="true">✦</span>
+    <span>Textos</span><span aria-hidden="true">✦</span>
+    <span>Dados</span><span aria-hidden="true">✦</span>
+    <span>UX</span>
+  </div>
+
+  <!-- =================================================== DESTAQUES ==== -->
+  <section class="secao secao--curta container" id="destaques">
+    <div class="cab reveal">
+      <h2>Um gostinho do que eu faço</h2>
+      <svg class="onda" width="180" height="18" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+        <path d="M2 9 C17 1 32 1 47 9 C62 17 77 17 92 9 C107 1 122 1 137 9 C152 17 167 17 178 9"
+              stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <p>Quatro peças de clientes. O resto está na página de projetos.</p>
+    </div>
+
+    <div class="mostra">
+      <div class="mostra__item reveal">
+        <button class="mostra__abrir" type="button">
+          <span class="mostra__moldura">
+            <img width="700" height="875" src="assets/img/destaques/site.jpg"
+                 alt="Post anunciando o site novo do Ateliê Tilinda, com o notebook mostrando a página inicial" loading="lazy">
+          </span>
+          <span class="mostra__leg">O site do Ateliê Tilinda</span>
+        </button>
+        <span class="mostra__h" hidden>O site do Ateliê Tilinda</span>
+        <span class="mostra__d" hidden>O site que fiz para o ateliê, gravado em tela.</span>
+        <div class="mostra__pecas" hidden>
+          <figure class="peca--larga">
+            <video src="assets/img/projetos/tilinda/site.mp4" controls preload="metadata"
+                   playsinline width="1080" height="1350"></video>
+            <figcaption>O site do ateliê, gravado em tela</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="mostra__item reveal">
+        <button class="mostra__abrir" type="button">
+          <span class="mostra__moldura">
+            <img width="700" height="875" src="assets/img/destaques/logo.png"
+                 alt="Logo do Ateliê Tilinda em rosa, com folhas e um coração" loading="lazy">
+          </span>
+          <span class="mostra__leg">A marca do ateliê</span>
+        </button>
+        <span class="mostra__h" hidden>A marca do Ateliê Tilinda</span>
+        <span class="mostra__d" hidden>A logo do ateliê de costura.</span>
+        <div class="mostra__pecas" hidden>
+          <figure class="peca--larga"><img width="1400" height="518" src="assets/img/projetos/tilinda/logo.png" alt="Logo do Ateliê Tilinda em rosa, com folhas e um coração" loading="lazy"><figcaption>Logo do Ateliê Tilinda em rosa, com folhas e um coração</figcaption></figure>
+        </div>
+      </div>
+      <div class="mostra__item reveal">
+        <button class="mostra__abrir" type="button">
+          <span class="mostra__moldura">
+            <img width="700" height="875" src="assets/img/destaques/cartao.jpg"
+                 alt="Cartões de visita da neuropsicopedagoga Josiane Vieira, brancos sobre fundo azul" loading="lazy">
+          </span>
+          <span class="mostra__leg">Cartão de visita da Josiane</span>
+        </button>
+        <span class="mostra__h" hidden>Cartão de visita da Josiane</span>
+        <span class="mostra__d" hidden>Opção 2 do cartão de visita da neuropsicopedagoga Josiane Vieira.</span>
+        <div class="mostra__pecas" hidden>
+          <figure class="peca--larga"><img width="1400" height="1050" src="assets/img/projetos/josiane/cartao-2.jpg" alt="Cartão de visita, opção 2" loading="lazy"><figcaption>Cartão de visita, opção 2</figcaption></figure>
+        </div>
+      </div>
+      <div class="mostra__item reveal">
+        <button class="mostra__abrir" type="button">
+          <span class="mostra__moldura">
+            <img width="700" height="875" src="assets/img/destaques/carrossel.jpg"
+                 alt="Capa do carrossel: Como cuidar do seu figurino" loading="lazy">
+          </span>
+          <span class="mostra__leg">Carrossel: como cuidar do figurino</span>
+        </button>
+        <span class="mostra__h" hidden>Como cuidar do seu figurino</span>
+        <span class="mostra__d" hidden>Carrossel de seis peças para o Ateliê Tilinda, com os cuidados com a roupa.</span>
+        <div class="mostra__pecas" hidden>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-1.jpg" alt="Capa do carrossel: Como cuidar do seu figurino" loading="lazy"><figcaption>Capa do carrossel: Como cuidar do seu figurino</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-2.jpg" alt="Dica 1 do carrossel: máquina de lavar? nem pensar" loading="lazy"><figcaption>Dica 1 do carrossel: máquina de lavar? nem pensar</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-3.jpg" alt="Dica 2 do carrossel: seque sempre na sombra" loading="lazy"><figcaption>Dica 2 do carrossel: seque sempre na sombra</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-4.jpg" alt="Dica 3 do carrossel: a lista dos proibidos" loading="lazy"><figcaption>Dica 3 do carrossel: a lista dos proibidos</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-5.jpg" alt="Dica 4 do carrossel: peças com brilho são as mais sensíveis" loading="lazy"><figcaption>Dica 4 do carrossel: peças com brilho são as mais sensíveis</figcaption></figure>
+          <figure><img width="1080" height="1350" src="assets/img/projetos/tilinda/cuidados-6.jpg" alt="Último slide do carrossel: ficou com dúvida?" loading="lazy"><figcaption>Último slide do carrossel: ficou com dúvida?</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <p class="mostra__pe reveal">
+      <a class="btn btn--roxo" href="projetos.html">Ver todos os projetos</a>
+    </p>
+  </section>
+
+  <!-- ================================================= HABILIDADES ==== -->
+  <section class="secao container" id="habilidades">
+    <div class="cab reveal">
+      <h2>Minhas habilidades</h2>
+      <svg class="onda" width="180" height="18" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+        <path d="M2 9 C17 1 32 1 47 9 C62 17 77 17 92 9 C107 1 122 1 137 9 C152 17 167 17 178 9"
+              stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <p>O que eu levo para cada projeto — às vezes separado, quase sempre junto.</p>
+    </div>
+
+    <div class="areas areas--4">
+      <article class="area reveal">
+        <span class="area__titulo">Marketing e comunicação</span>
+        <span class="area__texto">Comunicação estratégica, criação de conteúdo, redação e revisão,
+          newsletter e e-mail marketing, materiais ricos, eventos.</span>
+      </article>
+      <article class="area reveal">
+        <span class="area__titulo">Produto e dados</span>
+        <span class="area__texto">UX Design, landing pages em HTML e CSS, análise e cruzamento
+          de dados, Planilhas Google.</span>
+      </article>
+      <article class="area reveal">
+        <span class="area__titulo">Ferramentas</span>
+        <span class="area__texto">Software de e-mail marketing, IA generativa, Canva, Affinity,
+          CapCut, Photoshop, Illustrator, Premiere, Pacote Office.</span>
+      </article>
+      <article class="area reveal">
+        <span class="area__titulo">Idiomas</span>
+        <span class="area__texto">Português nativo · Inglês básico.</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================= SOBRE ===== -->
+  <svg class="onda-topo" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 24 C180 0 360 0 540 20 C720 40 900 40 1080 20 C1260 0 1380 4 1440 16 V40 H0 Z" fill="currentColor"/>
+  </svg>
+
+  <section class="bloco-bg2" id="sobre">
+    <div class="container sobre__grid">
+      <div class="sobre__foto reveal">
+        <span class="xadrez" aria-hidden="true"></span>
+        <div class="blob blob--foto">
+          <img src="assets/img/foto-perfil.jpg" alt="Foto de Paula Beatriz Pereira da Rosa">
+        </div>
+      </div>
+
+      <div class="sobre__texto reveal">
+        <h2>Paula? Beatriz? Afinal, quem eu sou?</h2>
+        <svg class="onda onda--amarela" width="180" height="18" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+          <path d="M2 9 C17 1 32 1 47 9 C62 17 77 17 92 9 C107 1 122 1 137 9 C152 17 167 17 178 9"
+                stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <p class="sobre__sub">
+          Muitos chamam de Paula, outros de Beatriz. Alguns de Paulinha ou Bia.
+        </p>
+        <p>
+          Sou graduada em Produção Multimídia pelo IFSC e em Marketing pela Estácio.
+          Iniciei minha carreira em marketing no ano de 2019 e desde então atuei no
+          setor. Comecei escrevendo, passei por eventos, canais e parcerias e
+          comunicação de diferentes mídias.
+        </p>
+        <p>
+          Já trabalhei e trabalho com software de e-mail marketing, Canva, Adobe,
+          Affinity e Google Planilhas (ou Excel), e uso IA no dia a dia,
+          principalmente o Claude.
+        </p>
+        <p>
+          Busco recolocação no mercado de trabalho e também estou aberta a projetos
+          freelance. Sou PCD e procuro vagas 100% remotas.
+        </p>
+        <p>
+          <strong>BE.CREARE</strong> junta o inglês <em>be</em> (ser) e o latim <em>creare</em>
+          (criar): um lembrete de que criar é o que eu faço todo dia. Minha ideia é que
+          no futuro essa seja minha marca.
+        </p>
+        <a class="btn btn--tinta" href="assets/curriculo-paula-beatriz.pdf" download>
+          <svg class="ico ico--sm"><use href="#i-download"/></svg> Baixar currículo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <svg class="onda-pe" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 H1440 V18 C1380 32 1260 36 1080 20 C900 4 720 4 540 22 C360 40 180 40 0 20 Z" fill="currentColor"/>
+  </svg>
+
+  <!-- ================================================== EXPERIÊNCIA ==== -->
+  <section class="secao container" id="experiencia">
+    <div class="cab reveal">
+      <h2>Por onde eu passei</h2>
+      <svg class="onda" width="180" height="18" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+        <path d="M2 9 C17 1 32 1 47 9 C62 17 77 17 92 9 C107 1 122 1 137 9 C152 17 167 17 178 9"
+              stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="linha-tempo">
+      <article class="emprego reveal">
+        <div class="emprego__topo">
+          <h3 class="emprego__empresa">TOTVS — Unidade RD Station</h3>
+          <span class="emprego__quando">mai/2025 — dez/2026</span>
+        </div>
+        <ul class="emprego__cargos">
+          <li><strong>Assistente de Canais e Parcerias | Educação de Parceiros</strong> <span>· ago/2026 — dez/2026</span></li>
+          <li><strong>Assistente de Marketing | Partner Growth – Education</strong> <span>· mai/2025 — ago/2026</span></li>
+        </ul>
+        <ul class="emprego__itens">
+          <li>Newsletter de capacitação dos parceiros e comunicações de Marketing e Vendas.</li>
+          <li>Extração e cruzamento de dados de eventos para acompanhar participação e resultado.</li>
+          <li>Landing pages em HTML e CSS, com apoio de IA.</li>
+          <li>Produção de materiais ricos.</li>
+          <li>Suporte a eventos e treinamentos, com apoio à Universidade RD.</li>
+        </ul>
+      </article>
+
+      <article class="emprego reveal">
+        <div class="emprego__topo">
+          <h3 class="emprego__empresa">Intelbras</h3>
+          <span class="emprego__quando">nov/2021 — mai/2025</span>
+        </div>
+        <ul class="emprego__cargos">
+          <li><strong>Assistente de Marketing | Soluções e Projetos</strong> <span>· dez/2024 — mai/2025</span></li>
+          <li><strong>Assistente de Marketing | Canais</strong> <span>· mar/2023 — dez/2024</span></li>
+          <li><strong>Redatora Estagiária de Marketing | Unidade Redes</strong> <span>· nov/2021 — mar/2023</span></li>
+        </ul>
+        <ul class="emprego__itens">
+          <li>Conteúdo digital para LinkedIn, YouTube, podcasts e websséries.</li>
+          <li>Eventos corporativos e visitas de parceiros.</li>
+          <li>Compras, contato com fornecedores e logística de materiais e premiações.</li>
+          <li>Redação e revisão para redes sociais, embalagens, folders e flyers.</li>
+        </ul>
+      </article>
+
+      <article class="emprego reveal">
+        <div class="emprego__topo">
+          <h3 class="emprego__empresa">Distribuidora Kretzer</h3>
+          <span class="emprego__quando">ago/2020 — out/2021</span>
+        </div>
+        <ul class="emprego__cargos">
+          <li><strong>Consultora de Marketing</strong> <span>· mar/2021 — out/2021</span></li>
+          <li><strong>Estagiária de Marketing</strong> <span>· ago/2020 — fev/2021</span></li>
+        </ul>
+        <ul class="emprego__itens">
+          <li>Catálogo de produtos, informativos semanais e campanhas.</li>
+          <li>Artes para redes sociais e para o time de representantes.</li>
+          <li>Merchandising e endomarketing.</li>
+        </ul>
+      </article>
+
+      <article class="emprego reveal">
+        <div class="emprego__topo">
+          <h3 class="emprego__empresa">Simplix — Escola de Marketing Ágil</h3>
+          <span class="emprego__quando">dez/2019 — abr/2020</span>
+        </div>
+        <ul class="emprego__cargos">
+          <li><strong>Redatora Estagiária</strong></li>
+        </ul>
+        <ul class="emprego__itens">
+          <li>Blog, e-mail marketing e tradução/adaptação de conteúdo.</li>
+        </ul>
+      </article>
+
+      <article class="emprego reveal">
+        <div class="emprego__topo">
+          <h3 class="emprego__empresa">iDEV — Empresa Júnior do IFSC</h3>
+          <span class="emprego__quando">ago/2019 — mai/2020</span>
+        </div>
+        <ul class="emprego__cargos">
+          <li><strong>Cofundadora e Diretora Comercial e de Marketing</strong></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================== FORMAÇÃO E CURSOS ===== -->
+  <section class="secao secao--curta container" id="formacao">
+    <div class="cab reveal">
+      <h2>O que eu estudei</h2>
+      <svg class="onda" width="180" height="18" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+        <path d="M2 9 C17 1 32 1 47 9 C62 17 77 17 92 9 C107 1 122 1 137 9 C152 17 167 17 178 9"
+              stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="duas">
+      <article class="cartao reveal">
+        <h3>Graduação em Marketing</h3>
+        <p class="cartao__org">Estácio</p>
+        <p class="cartao__quando">2021 — 2023</p>
+      </article>
+      <article class="cartao reveal">
+        <h3>Tecnologia em Produção Multimídia</h3>
+        <p class="cartao__org">IFSC — Instituto Federal de Santa Catarina</p>
+        <p class="cartao__quando">2017 — 2021</p>
+      </article>
+    </div>
+
+    <div class="cartao reveal" style="margin-top:24px">
+      <h3>Cursos e formações</h3>
+      <ul class="cursos">
+        <li><strong>Formação em UX Design</strong> — Alura <span>2024</span></li>
+        <li><strong>Design de Experiência do Usuário (UX)</strong> — Anhanguera <span>2023</span></li>
+        <li><strong>Programa ONE — Oracle Next Education</strong> — Alura <span>2022</span></li>
+        <li><strong>Introdução ao Inbound Marketing e Gestão de Redes Sociais</strong> — RD University</li>
+        <li><strong>Copywriting</strong> — Digital Marketer</li>
+        <li><strong>Produção de Conteúdo Web</strong> — Rock Content</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================ COMO EU TRABALHO ====
+       Sobre o segundo parágrafo, se algum dia quiser mudar:
+         B) apagar só o segundo parágrafo
+         C) trocar por: "Sou neurodivergente e trabalho melhor com comunicação
+            clara e objetiva."
+         D) apagar a seção inteira
+       Ele está no mesmo tamanho do texto ao redor, sem destaque nenhum.
+       ------------------------------------------------------------------- -->
+  <section class="secao secao--curta container" id="como-trabalho">
+    <div class="jeito reveal">
+      <div class="jeito__grid">
+        <div>
+          <h2>Como eu trabalho</h2>
+          <svg class="onda onda--amarela" width="180" height="18" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+            <path d="M2 9 C17 1 32 1 47 9 C62 17 77 17 92 9 C107 1 122 1 137 9 C152 17 167 17 178 9"
+                  stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <p>
+            Curiosidade e atenção ao detalhe são o meu jeito de trabalhar: gosto de
+            entender o contexto antes de começar, organizar o que está solto e deixar
+            o processo claro.
+          </p>
+          <p>
+            Sou neurodivergente e meu trabalho rende mais com comunicação clara e
+            objetiva. Este motivo também me faz procurar vagas remotas ou freelancer.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== CONTATO ==== -->
+  <section class="secao container" id="contato">
+    <div class="contato reveal">
+      <svg class="contato__flor" viewBox="0 0 120 120" aria-hidden="true">
+        <g fill="#FFD6F2">
+          <circle cx="60" cy="28" r="20"/><circle cx="60" cy="92" r="20"/>
+          <circle cx="28" cy="60" r="20"/><circle cx="92" cy="60" r="20"/>
+        </g>
+        <circle cx="60" cy="60" r="16" fill="#F6E7A6"/>
+      </svg>
+
+      <div class="contato__texto">
+        <h2>Vamos criar algo juntos?</h2>
+        <p>Me manda uma mensagem.</p>
+      </div>
+
+      <div class="contato__lado">
+        <a class="btn btn--amarelo" href="mailto:soupaulabeatriz@gmail.com">soupaulabeatriz@gmail.com</a>
+        <!-- REDES SOCIAIS — quando o blog estiver no ar, troque o <span class="contato__embreve">
+             por um <a href="endereço do blog" target="_blank" rel="noopener"> igual aos outros. -->
+        <div class="contato__redes">
+          <a href="https://www.linkedin.com/in/paula-beatriz-pereira-da-rosa" target="_blank" rel="noopener">
+            <svg class="ico ico--sm"><use href="#i-linkedin"/></svg> LinkedIn
+          </a>
+          <a href="https://www.instagram.com/be.creare" target="_blank" rel="noopener">
+            <svg class="ico ico--sm"><use href="#i-instagram"/></svg> Instagram
+          </a>
+          <span class="contato__embreve">
+            <svg class="ico ico--sm"><use href="#i-blog"/></svg> Blog <small>em breve</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<!-- A galeria que abre ao clicar numa peça em destaque. O conteudo vem do
+     proprio item (.mostra__pecas); aqui so fica a moldura. -->
+<dialog class="galeria" id="galeria" aria-labelledby="galeriaTitulo">
+  <div class="galeria__topo">
+    <div class="galeria__titulo">
+      <h3 id="galeriaTitulo"></h3>
+      <p></p>
+    </div>
+    <button class="galeria__fechar" type="button" aria-label="Fechar a galeria">&times;</button>
+  </div>
+  <div class="galeria__grade"></div>
+</dialog>
+
+</main>
+
+<footer class="container rodape">
+  <img class="marca-escura" src="assets/img/marca/becreare-roxo.png" alt="BE.CREARE">
+  <img class="marca-clara" src="assets/img/marca/becreare-degrade.png" alt="BE.CREARE">
+  <span>© <span class="ano">2026</span> BE.CREARE · Paula Beatriz Pereira da Rosa</span>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

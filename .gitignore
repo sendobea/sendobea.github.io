@@ -1,0 +1,33 @@
+# ---------------------------------------------------------------
+# O que NAO vai para o repositorio publico.
+# Isto e um site publico: tudo que for versionado fica visivel
+# para qualquer pessoa, para sempre, mesmo que seja apagado depois.
+# ---------------------------------------------------------------
+
+# Material bruto dos clientes: 193 MB de PSD, PDF, originais em alta
+# e arquivos que nao sao meus para redistribuir.
+/Projetos/
+
+# Referencias visuais de terceiros (mood board).
+/Referências/
+
+# As fontes ficam no Google Fonts, carregadas pelo <link> das paginas.
+# Os .ttf aqui sao so para abrir no editor.
+/fontes/
+
+# Caderno de bordo e rascunhos: notas internas, decisoes e textos
+# de trabalho. Ficam no computador, nao no site.
+/caderno-de-bordo.md
+/textos-do-site.docx
+/_capa-*.html
+
+# Capas do LinkedIn: nao fazem parte do site.
+/capa-linkedin-*
+
+# Configuracao local do editor
+/.claude/
+
+# Lixo do sistema
+Thumbs.db
+desktop.ini
+.DS_Store

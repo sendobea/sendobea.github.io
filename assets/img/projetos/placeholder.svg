@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Imagem do projeto ainda não adicionada">
+  <!-- Fundo transparente de propósito: o card por baixo é que dá a cor,
+       então o placeholder funciona no tema claro e no escuro. -->
+  <g fill="none" stroke="#8825CE" stroke-opacity=".4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="144" y="110" width="112" height="84" rx="4"/>
+    <circle cx="171" cy="136" r="8"/>
+    <path d="M150 186l31-29 23 21 16-13 30 21"/>
+  </g>
+  <text x="200" y="222" text-anchor="middle" font-family="Outfit, Segoe UI, sans-serif"
+        font-size="12" font-weight="600" fill="#8825CE" fill-opacity=".6">imagem do projeto</text>
+</svg>
