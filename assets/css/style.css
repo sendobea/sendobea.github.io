@@ -846,10 +846,27 @@ p { margin: 0 0 1em; }
 .jeito p { font-size: 18px; line-height: 1.6; }
 .jeito p:last-child { margin-bottom: 0; }
 
+/* ------------------------------------------------------------- tarjas ---
+   As etiquetas tortas do Instagram do BE.CREARE. Cores fixas, iguais nos
+   dois temas. tarjas--pilha: uma embaixo da outra. */
+.tarjas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 14px; }
+.tarja {
+  font-family: var(--display); font-size: 24px; line-height: 1;
+  padding: 12px 20px 14px; border-radius: 10px;
+  box-shadow: 5px 6px 0 #2B0F45; transform: rotate(-1.8deg);
+}
+.tarja:nth-child(even) { transform: rotate(1.4deg); }
+.tarja--roxo    { background: #8825CE; color: #F6E7A6; }
+.tarja--amarelo { background: #F6E7A6; color: #2B0F45; }
+.tarja--vinho   { background: #7A1A63; color: #FFFFFF; }
+.tarja--rosa    { background: #FFD6F2; color: #7A1A63; }
+.tarjas--pilha { flex-direction: column; align-items: flex-start; margin-top: 30px; }
+.tarjas--pilha .tarja:nth-child(2) { margin-left: 26px; }
+
 /* ------------------------------------------------------------ contato --- */
 
 .contato {
-  background: var(--band);
+  background: var(--band) url(../img/marca/xadrez.svg) center / cover;
   border-radius: 72px 32px 88px 40px / 48px 80px 36px 72px;
   transform: rotate(-1deg);
   padding: 64px 48px;
@@ -861,10 +878,11 @@ p { margin: 0 0 1em; }
   position: relative;
   overflow: hidden;
 }
-.contato__flor { position: absolute; right: -50px; top: -60px; width: 220px; opacity: .35; }
+.contato__flor { position: absolute; right: -60px; top: -78px; width: 220px; }
 .contato__texto { flex: 1 1 420px; min-width: 0; position: relative; }
-.contato h2 { color: #FFFFFF; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; margin: 0 0 10px; }
+.contato h2 { color: #F6E7A6; text-shadow: 4px 5px 0 #2B0F45; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; margin: 0 0 20px; }
 .contato p { margin: 0; font-size: 19px; color: #F3E8FF; }
+.contato .tarjas { margin-top: 20px; }
 .contato__lado { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; position: relative; }
 .contato__redes { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 600; }
 .contato__redes a { color: #FFFFFF; display: inline-flex; align-items: center; gap: 8px; }
@@ -955,6 +973,8 @@ p { margin: 0 0 1em; }
   .cursos li { flex-wrap: wrap; }
   .cursos span { margin-left: 0; }
   .contato { padding: 40px 28px; }
+  .contato__flor { width: 100px; right: -32px; top: -42px; }
+  .tarja { font-size: 20px; }
 
   /* Os cards sao girados de proposito. Numa tela larga a inclinacao
      cabe; em 375px o canto passa da borda e abre barra de rolagem
