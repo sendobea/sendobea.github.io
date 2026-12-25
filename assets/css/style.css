@@ -217,7 +217,7 @@ p { margin: 0 0 1em; }
 .btn--tinta { background: var(--ink); color: var(--bg); }
 .btn--tinta:hover { color: var(--bg); box-shadow: var(--sombra); }
 
-.btn--vazado { border-color: var(--brand); color: var(--brand); }
+.btn--vazado { background: transparent; border-color: var(--brand); color: var(--brand); }
 .btn--vazado:hover { background: var(--chip); color: var(--brand-deep); }
 
 .btn--amarelo {
@@ -607,6 +607,13 @@ p { margin: 0 0 1em; }
 .galeria .peca--grupo { grid-column: 1 / -1; margin: 20px 0 -8px; font-size: 19px; font-weight: 700; }
 .galeria .peca--grupo:first-child { margin-top: 0; }
 .galeria .peca--link { grid-column: 1 / -1; margin: 0 0 4px; }
+/* fileira de pecas menores: lado a lado */
+.galeria .tira { grid-column: 1 / -1; display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.galeria .tira--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* logos de formatos diferentes, cada um inteiro numa moldura igual. O lilas e
+   fixo: no tema escuro, o nome em roxo sumia no fundo */
+.galeria .tira--marca img { aspect-ratio: 4 / 3; object-fit: contain; padding: 22px; background: #EEE2FF; }
+.galeria .tira--marca figure:first-child img { object-fit: cover; padding: 0; }
 /* peça que merece as duas colunas: o vídeo do site, uma fachada */
 .galeria .peca--larga { grid-column: 1 / -1; }
 .galeria figure video {
@@ -679,6 +686,8 @@ p { margin: 0 0 1em; }
   .galeria { border-radius: 28px; }
   .galeria__topo { padding: 20px 20px 12px; border-radius: 28px 28px 0 0; }
   .galeria__grade { padding: 4px 20px 24px; grid-template-columns: minmax(0, 1fr); }
+  .galeria .tira { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .galeria .tira--marca { grid-template-columns: minmax(0, 1fr); }
   .galeria__titulo h3 { font-size: 26px; }
   .galeria__pe { padding: 0 20px 24px; }
   .lupa__palco { padding: 72px 12px 8px; }
